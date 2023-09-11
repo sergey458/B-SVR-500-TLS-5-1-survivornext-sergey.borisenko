@@ -1,0 +1,57 @@
+import React from 'react'
+import { NavigationContainer } from "@react-navigation/native";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import Widgets from "./routes/Widgets/Widgets";
+// import Trombinoscope from "./routes/Trombinoscope/Trombinoscope";
+// import Login from "./routes/Login/Login";
+// import Profile from './routes/Profile/Profile';
+// import UserPage from './routes/UserPage/UserPage';
+
+const Routes = () => {
+  const Stack = createNativeStackNavigator();
+
+  return (
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Login" screenOptions={{ animation: 'none' }}>
+        <Stack.Screen
+          name="Widgets"
+          component={Widgets}
+          options={{
+            headerShown: false,
+          }}
+        />
+        {/* <Stack.Screen
+          name="Login"
+          component={Login}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="Widgets"
+          component={Widgets}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="Profile"
+          component={Profile}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="UserPage"
+          component={UserPage}
+          options={{
+            headerShown: false,
+          }}
+        /> */}
+      </Stack.Navigator>
+
+    </NavigationContainer>
+  );
+};
+
+export default Routes;
