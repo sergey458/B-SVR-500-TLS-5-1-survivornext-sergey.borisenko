@@ -81,11 +81,23 @@ router.get('/:id', async (req, res, next) => {
     } else {
       res.status(result.status).json({ error: result.statusText });
     }
-    console.log(`DONE: GET /api/user${id}`);
+    console.log(`DONE: GET /api/user/${id}`);
   } catch (error) {
     console.log(error);
     res.status(400).json({ error });
   }
 });
+
+router.get('/status/:id', async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    await User.updateOne({ userId: id }, { connected: true });
+    res.status(200).json({ message: "Status mis à jour" });
+    console.log(`DONE: GET /api/user/status`);
+  } catch (error) {
+    console.log(error);
+    res.status(400).json({ error });
+  }
+})
 
 export default router;
