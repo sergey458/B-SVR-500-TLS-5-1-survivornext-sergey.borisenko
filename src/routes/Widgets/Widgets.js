@@ -1,13 +1,19 @@
-import { View, Text } from 'react-native';
+import { View, ScrollView, Text } from 'react-native';
+import WeatherReport from '../../components/Widgets/WeatherReport/WeatherReport';
+import { heightScale, widthScale } from '../../utils/DimensionConverter/DimensionConverter';
+
 const Widgets = ({ route, navigation }) => {
 
   // const { token } = route.params;
 
   return (
     <View>
-        <Text>
-          WIDGET PAGE
-        </Text>
+      <ScrollView style={{ paddingTop: heightScale(20) }}>
+        <View style={{ marginHorizontal: widthScale(50), paddingBottom: heightScale(180) }}>
+          <View style={{ paddingTop: heightScale(10) }} />
+          <WeatherReport />
+        </View>
+      </ScrollView>
     </View>
   );
 }
