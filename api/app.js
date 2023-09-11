@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import messagesRoutes from "./routes/message.js";
 import fgRoutes from "./routes/facegame.js";
 import userRoutes from "./routes/user.js";
+import tdlRoutes from "./routes/task.js";
 
 const app = Express();
 app.use(Express.json());
@@ -22,5 +23,6 @@ app.use((req, res, next) => {
 app.use("/api/user", userRoutes);
 app.use("/api/message", messagesRoutes);
 app.use("/api/facegame", fgRoutes);
+app.use("/api/todolist", tdlRoutes);
 
 export default app;
