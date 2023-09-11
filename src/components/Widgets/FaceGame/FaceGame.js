@@ -2,17 +2,32 @@ import { View, Text, Image, TextInput, ImageBackground } from 'react-native';
 import { heightScale, widthScale } from '../../../utils/DimensionConverter/DimensionConverter';
 import { useState } from 'react';
 import ConfettiCannon from 'react-native-confetti-cannon';
+import CountDown from 'react-native-countdown-component';
 
 const image = { uri: "https://images3.alphacoders.com/677/677583.png" }
 
 const FaceGame = () => {
 
+  const timeBeforeTomorrow = () => {
+    const now = new Date();
+
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    tomorrow.setHours(0, 0, 0, 0);
+    const differenceEnMillisecondes = tomorrow - now;
+    const result = Math.floor(differenceEnMillisecondes / 1000);
+
+    return result;
+  }
+
   const [value, setValue] = useState('');
+  const [time, setTime] = useState(0);
   const [isPlayed, setIsPlayed] = useState(false);
 
   const checkResult = () => {
     if (value == "Ok") { // valeur de la db
       setIsPlayed(true);
+      setTime(timeBeforeTomorrow());
     } else {
       setValue("");
     }
@@ -64,43 +79,49 @@ const FaceGame = () => {
     );
   } else {
     return (
-      // <View style={{
-      //   maxWidth: widthScale(260),
-      //   height: heightScale(180),
-      //   backgroundColor: "white"
-      // }}>
-      //   <View>
-      //     <ConfettiCannon
-      //       count={500}
-      //       origin={{ x: 0, y: 0 }}
-      //       fallSpeed={5000}
-      //       autoStart={true}
-      //       fadeOut={true}
-      //     />
-      //   </View>
-      // </View>
-
       <View style={{
         maxWidth: widthScale(260),
         height: heightScale(180),
       }}>
-        <View style={{ borderTopRightRadius: widthScale(10), borderTopLeftRadius: widthScale(10), backgroundColor: "white", width: widthScale(120) }}>
-          <View style={{ paddingLeft: widthScale(7) }}>
-            <Text style={{
-              fontStyle: 'italic',
-            }}>
-              Personne du jour
-            </Text>
-            <View style={{alignItems: 'center'}}>
-              <Text>
-                Bravo !
+        <ConfettiCannon
+          count={500}
+          origin={{ x: 0, y: 0 }}
+          fallSpeed={5000}
+          autoStart={true}
+          fadeOut={true}
+        />
+        <View>
+
+          <View style={{width: widthScale(120) }}>
+            <View style={{ borderTopRightRadius: widthScale(10), borderTopLeftRadius: widthScale(10), paddingLeft: widthScale(7), backgroundColor: "white" }}>
+
+              <Text style={{
+                fontStyle: 'italic',
+              }}>
+                Personne du jour
               </Text>
-              <Text>
-                Vous avez trouver la personne du jour.
-              </Text>
-              <Text>
-                Revenez demain pour un nouveau challenge :p
-              </Text>
+            </View>
+
+            <View style={{ alignItems: 'center', width: widthScale(250), backgroundColor: "white" }}>
+              <View style={{paddingBottom: heightScale(10), paddingTop: heightScale(10)}}>
+                <Text>
+                  Vous avez réussi le défi quotidien !
+                </Text>
+              </View>
+              <View style={{paddingBottom: heightScale(10)}}>
+                <CountDown
+                  size={20}
+                  until={time}
+                  onFinish={() => alert('Vous pouvez de nouveau jouer !')}
+                  digitStyle={{ backgroundColor: '#FFF', borderWidth: 2, borderColor: 'lightblue' }}
+                  digitTxtStyle={{ color: 'lightblue' }}
+                  timeLabelStyle={{ color: 'red', fontWeight: 'bold' }}
+                  separatorStyle={{ color: 'lightblue' }}
+                  timeToShow={['H', 'M', 'S']}
+                  timeLabels={{ m: null, s: null }}
+                  showSeparator
+                />
+              </View>
             </View>
           </View>
         </View>
