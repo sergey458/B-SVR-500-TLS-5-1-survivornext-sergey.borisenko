@@ -21,8 +21,7 @@ router.post('/', async (req, res, next) => {
     const { name, id } = req.body;
     if (name == facegame[0].name) {
       res.status(200).json({ done: true });
-      const user = User.findOne({ id });
-      user.updateOne({ id }, { ...user, playedFG: true })
+      await User.updateOne({ userId: id }, { playedFG: true })
     } else
       res.status(200).json({ done: false });
     console.log('DONE: GET /api/facegame');
