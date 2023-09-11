@@ -1,0 +1,25 @@
+{
+  "name": "apitrombinoscope",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KeziahImer/APITrombinoscope.git"
+  },
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/KeziahImer/APITrombinoscope/issues"
+  },
+  "homepage": "https://github.com/KeziahImer/APITrombinoscope#readme",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.5.0",
+    "node-fetch": "^3.3.2"
+  }
+}
