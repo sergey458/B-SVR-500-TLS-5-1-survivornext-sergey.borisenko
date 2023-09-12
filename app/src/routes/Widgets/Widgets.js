@@ -14,7 +14,7 @@ const Widgets = ({ route, navigation }) => {
           <View style={{ paddingTop: heightScale(10) }} />
           <WeatherReport />
           <View style={{width: 300}}>
-            <FaceGame />
+            <FaceGame id='74'/>
           </View>
         </View>
       </ScrollView>
