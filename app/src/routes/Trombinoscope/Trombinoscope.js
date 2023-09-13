@@ -18,8 +18,8 @@ const Card = ({ name, surname, id }) => (
                   'accept': 'image/png'
                 }
               }} style={styles.body.column.vignette.picture}/>
-    <Text>{name}</Text>
-    <Text>{surname}</Text>
+    <Text style={styles.body.column.vignette.text}>{name}</Text>
+    <Text style={styles.body.column.vignette.text}>{surname}</Text>
   </View>
 );
 
@@ -180,7 +180,12 @@ styles = StyleSheet.create({
             height: "75%",
             alignSelf: "center",
             borderRadius: 10,
-          }
+          },
+          text: {
+            fontSize: 18,
+            fontWeight: "bold",
+            color: "#777",
+          },
         },
       },
     },
