@@ -99,6 +99,17 @@ const Trombinoscope = ({ route, navigation }) => {
         </View>
       </ScrollView>
     </View>
+    <View style={styles.navbar}>
+      <TouchableOpacity>
+        <Image source={require("../../../assets/trombi.png")} style={{width: 40, height: 40}} />
+      </TouchableOpacity>
+      <TouchableOpacity>
+        <Image source={require("../../../assets/widget.png")} style={{width: 30, height: 30}} />
+      </TouchableOpacity>
+      <TouchableOpacity>
+        <Image source={require("../../../assets/profil.png")} style={{width: 25, height: 25}} />
+      </TouchableOpacity>
+    </View>
     </LinearGradient>
   );
 }
@@ -189,7 +200,25 @@ styles = StyleSheet.create({
         },
       },
     },
-    
+    navbar: {
+      backgroundColor: "#FFF",
+      width: "100%",
+      height: heightScale(70),
+      flexDirection: "row",
+      alignItems: "center",
+      justifyContent: "space-around",
+      position: "absolute",
+      bottom: 0,
+      borderTopLeftRadius: 20,
+      borderTopRightRadius: 20,
+      shadowColor: "#000",
+      shadowOffset: {
+        width: 0,
+        height: 0,
+      },
+      shadowOpacity: 0.25,
+      shadowRadius: 3.84,
+    }
 })
 
 export default Trombinoscope;
