@@ -5,7 +5,8 @@ import messagesRoutes from "./routes/message.js";
 import fgRoutes from "./routes/facegame.js";
 import userRoutes from "./routes/user.js";
 import taskRoutes from "./routes/task.js";
-import bdRoutes from "./routes/birthday.js";
+import bdRoutes from "./routes/news.js";
+import newsRoutes from "./routes/news.js";
 
 const app = Express();
 app.use(Express.json());
@@ -27,5 +28,6 @@ app.use("/api/message", isAuth, messagesRoutes);
 app.use("/api/facegame", isAuth, fgRoutes);
 app.use("/api/task", isAuth, taskRoutes);
 app.use("/api/birthday", isAuth, bdRoutes);
+app.use("/api/news", isAuth, newsRoutes);
 
 export default app;
