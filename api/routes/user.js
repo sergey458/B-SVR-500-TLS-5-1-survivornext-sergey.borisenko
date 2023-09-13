@@ -10,6 +10,7 @@ router.get('/', isAuth, async (req, res, next) => {
     const token = req.headers.authorization;
     const employees = await getEmployees(token);
     const users = await User.find();
+    console.log('users', users);
     const formatted = employees.map((element, index) => {
       const { _id, userId, connected, playedFG } = users[index];
       return { ...element, _id, userId, connected, playedFG };
@@ -22,7 +23,7 @@ router.get('/', isAuth, async (req, res, next) => {
   }
 });
 
-router.get('/me', async (req, res, next) => {
+router.get('/me', isAuth, async (req, res, next) => {
   try {
     const token = req.headers.authorization;
     const employee = await getMe(token);
@@ -38,7 +39,7 @@ router.get('/me', async (req, res, next) => {
   }
 });
 
-router.get('/:id', async (req, res, next) => {
+router.get('/:id', isAuth, async (req, res, next) => {
   try {
     const token = req.headers.authorization;
     const { id } = req.params;
@@ -54,13 +55,10 @@ router.get('/:id', async (req, res, next) => {
   }
 });
 
-router.get('/leaders', async (req, res, next) => {
+router.get('/leaders', isAuth, async (req, res, next) => {
   try {
     const token = req.headers.authorization;
     const employee = await getLeaders(token);
-    const user = await User.findOne({ userId: id });
-    const { _id, userId, connected, playedFG } = user;
-    const formatted = { ...employee, _id, userId, connected, playedFG };
     res.status(200).json(formatted);
     console.log(`DONE: GET /api/user/me/${id}`);
   } catch (error) {
@@ -80,7 +78,7 @@ router.post('/login', async (req, res, next) => {
   }
 });
 
-router.get('/status/:id', async (req, res, next) => {
+router.get('/status/:id', isAuth, async (req, res, next) => {
   try {
     const { id } = req.params;
     await User.updateOne({ userId: id }, { connected: true });
@@ -92,16 +90,28 @@ router.get('/status/:id', async (req, res, next) => {
   }
 });
 
-router.get('/disconnect/:id', async (req, res, next) => {
+router.get('/disconnect/:id', isAuth, async (req, res, next) => {
   try {
     const { id } = req.params;
     await User.updateOne({ userId: id }, { connected: false });
-    res.status(200).json({ message: "Status mis à jour" });
+    res.status(200).json({ message: "Déconnecté" });
     console.log(`DONE: GET /api/user/disconnect/${id}`);
   } catch (error) {
     console.log(error);
     res.status(400).json({ error });
   }
 });
+
+router.get('/notifications/:id', isAuth, async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const user = await User.findOne({ userId: id });
+    res.status(200).json({ notifications: user.notifications });
+    console.log(`DONE: GET /api/user/notifications/${id}`);
+  } catch (error) {
+    console.log(error);
+    res.status(400).json({ error });
+  }
+})
 
 export default router;

@@ -5,7 +5,7 @@ const getEmployees = async (token) => {
     method: 'GET',
     headers: {
       Accept: 'application/json',
-      'X-Group-Authorization': '8rWfr_UZvzXrP1PhtkEWDqgYJXdm1fzN',
+      'X-Group-Authorization': '0cc45dd81469453a78c38a6cde435748',
       Authorization : 'Bearer ' + token
     }
   });
@@ -20,7 +20,7 @@ const getMe = async (token) => {
     method: 'GET',
     headers: {
       Accept: 'application/json',
-      'X-Group-Authorization': '8rWfr_UZvzXrP1PhtkEWDqgYJXdm1fzN',
+      'X-Group-Authorization': '0cc45dd81469453a78c38a6cde435748',
       Authorization: 'Bearer ' + token
     }
   });
@@ -34,7 +34,7 @@ const getEmployee = async (token, id) => {
     method: 'GET',
     headers: {
       Accept: 'application/json',
-      'X-Group-Authorization': '8rWfr_UZvzXrP1PhtkEWDqgYJXdm1fzN',
+      'X-Group-Authorization': '0cc45dd81469453a78c38a6cde435748',
       Authorization: 'Bearer ' + token
     }
   });
@@ -48,7 +48,7 @@ const getLeaders = async (token) => {
     method: 'GET',
     headers: {
       Accept: 'application/json',
-      'X-Group-Authorization': '8rWfr_UZvzXrP1PhtkEWDqgYJXdm1fzN',
+      'X-Group-Authorization': '0cc45dd81469453a78c38a6cde435748',
       Authorization: 'Bearer ' + token
     }
   });
@@ -63,7 +63,7 @@ const postLogin = async (body) => {
     headers: {
       Accept: 'application/json',
       'Content-Type': 'application/json',
-      'X-Group-Authorization': '8rWfr_UZvzXrP1PhtkEWDqgYJXdm1fzN',
+      'X-Group-Authorization': '0cc45dd81469453a78c38a6cde435748',
     },
     body: JSON.stringify(body)
   });
