@@ -4,6 +4,7 @@ import { StyleSheet } from 'react-native';
 import { NavigationContainer } from '@react-navigation/native';
 import { createStackNavigator } from '@react-navigation/stack';
 import Connexion from './connexion';
+import Profil from './profil';
 
 const Stack = createStackNavigator();
 
@@ -16,6 +17,11 @@ class App extends React.Component {
             name="connexion"
             options={{ headerShown: false }}
             component={Connexion}
+          />
+          <Stack.Screen
+            name="profil"
+            options={{ headerShown: false }}
+            component={Profil}
           />
         </Stack.Navigator>
       </NavigationContainer>
