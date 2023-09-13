@@ -232,6 +232,7 @@ styles = StyleSheet.create({
           fontSize: widthScale(18),
           fontWeight: "bold",
           color: "#777",
+          paddingLeft: widthScale(10),
         },
       },
     },
