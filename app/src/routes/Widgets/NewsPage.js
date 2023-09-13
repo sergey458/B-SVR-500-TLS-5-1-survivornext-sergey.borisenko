@@ -1,9 +1,26 @@
-import { View, Text, Image, TextInput, ImageBackground } from 'react-native';
+import { View, Text, Image, TextInput, ImageBackground, ScrollView } from 'react-native';
 import { API_URL } from '../../../config';
+import { useEffect, useState } from 'react';
+import { fontScale, heightScale, widthScale } from '../../utils/DimensionConverter/DimensionConverter';
 
 const NewsPage = ({ route, navigation }) => {
   // const { token } = route.params;
   const [allNews, setAllNews] = useState([]);
+
+  const InfoCard = ({ title, name, description, key, image }) => {
+    return (
+      <View style={{ flexDirection: 'row', borderWidth: 1 }} key={key}>
+        <View>
+          <Image source={{ uri: image }} style={{ width: widthScale(125), height: heightScale(75) }} />
+        </View>
+        <View>
+          <Text style={{ fontSize: fontScale(5) }}>
+            {title}
+          </Text>
+        </View>
+      </View>
+    );
+  }
 
   useEffect(() => {
     async function fetchGetNews() {
@@ -19,7 +36,7 @@ const NewsPage = ({ route, navigation }) => {
         if (result.status == 200) {
           const data = await result.json();
           console.log(data);
-          // setAllNews();
+          setAllNews(data);
         }
       } catch (error) {
         console.error(error);
@@ -28,13 +45,16 @@ const NewsPage = ({ route, navigation }) => {
     fetchGetNews();
   }, []);
 
-  <View>
-    <ScrollView>
-      {allNews.map(person => (
-        <PeopleDisplay key={person.id} id={person.id} name={person.name} />
+  return (
+    <ScrollView style={{ paddingTop: heightScale(50), paddingLeft: widthScale(10) }}>
+      {allNews.map(info => (
+        <View>
+          <InfoCard title={info.title} description={info.text} name={info.userName} image={info.image} key={info._id} />
+          <View style={{ paddingBottom: widthScale(50) }} />
+        </View>
       ))}
     </ScrollView>
-  </View>
+  )
 }
 
 export default NewsPage;
