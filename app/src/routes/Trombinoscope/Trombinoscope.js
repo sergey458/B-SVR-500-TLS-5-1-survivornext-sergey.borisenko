@@ -133,13 +133,13 @@ const Trombinoscope = ({ route, navigation }) => {
     </View>
     <View style={styles.navbar}>
       <TouchableOpacity>
-        <Image source={require("../../../assets/trombi.png")} style={{width: 40, height: 40}} />
+        <Image source={require("../../../assets/trombi.png")} style={{width: 40, height: 40, tintColor: "#FFF"}} />
       </TouchableOpacity>
       <TouchableOpacity>
-        <Image source={require("../../../assets/widget.png")} style={{width: 30, height: 30}} />
+        <Image source={require("../../../assets/widget.png")} style={{width: 30, height: 30, tintColor: "#FFF"}} />
       </TouchableOpacity>
       <TouchableOpacity>
-        <Image source={require("../../../assets/profil.png")} style={{width: 25, height: 25}} />
+        <Image source={require("../../../assets/profil.png")} style={{width: 25, height: 25, tintColor: "#FFF"}} />
       </TouchableOpacity>
     </View>
     </LinearGradient>
@@ -199,6 +199,7 @@ styles = StyleSheet.create({
     },
     body: {
       column: {
+        paddingBottom: heightScale(250),
         width: "50%",
         alignItems: "center",
         square: {
@@ -233,7 +234,7 @@ styles = StyleSheet.create({
       },
     },
     navbar: {
-      backgroundColor: "#FFF",
+      backgroundColor: "#121B56",
       width: "100%",
       height: heightScale(70),
       flexDirection: "row",
