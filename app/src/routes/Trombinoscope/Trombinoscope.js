@@ -3,9 +3,20 @@ import WeatherReport from '../../components/Widgets/WeatherReport/WeatherReport'
 import { heightScale, widthScale } from '../../utils/DimensionConverter/DimensionConverter';
 import { LinearGradient, linearGradient } from 'expo-linear-gradient';
 
+const Card = ({ name, surname }) => (
+  <View style={styles.body.column.vignette}>
+    <View style={styles.body.column.vignette.picture} />
+    <Text>{name}</Text>
+    <Text>{surname}</Text>
+  </View>
+);
+
 const Trombinoscope = ({ route, navigation }) => {
 
   // const { token } = route.params;
+
+  const names = ["Bob", "Michel", "Hakim"];
+  const surnames = ["Dylan", "Lefrevre", "Durant"];
 
   return (
     <LinearGradient colors={["#5064CC", "#121B56", "#000000"]} style={{flex: 1}} >
@@ -24,20 +35,16 @@ const Trombinoscope = ({ route, navigation }) => {
         <View style={{flex: 1, flexDirection: "row"}}>
 
         <View style={styles.body.column}>
-          <View style={styles.body.column.vignette} />
-          <View style={styles.body.column.vignette} />
-          <View style={styles.body.column.vignette} />
-
-
+          {names.map((name, index) => (
+            <Card key={index} name={name} surname={surnames[index]} />
+          ))}
         </View>
-        <View style={styles.body.column}>
-          <View style={styles.body.column.square} />
-          <View style={styles.body.column.vignette} />
-          <View style={styles.body.column.vignette} />
-          <View style={styles.body.column.vignette} />
-
-
-        </View>
+          <View style={styles.body.column}>
+            <View style={styles.body.column.square} />
+            {names.map((name, index) => (
+              <Card key={index} name={name} surname={surnames[index]} />
+            ))}
+          </View>
         </View>
       </ScrollView>
     </View>
@@ -110,10 +117,18 @@ styles = StyleSheet.create({
         },
         vignette: {
           width: "80%",
-          height: heightScale(300),
+          height: heightScale(330),
           backgroundColor: "#FFF",
           borderRadius: 10,
           margin: 20,
+          padding: "3%",
+          picture: {
+            backgroundColor: "lightgray",
+            width: "100%",
+            height: "75%",
+            alignSelf: "center",
+            borderRadius: 10,
+          }
         },
       },
     },
