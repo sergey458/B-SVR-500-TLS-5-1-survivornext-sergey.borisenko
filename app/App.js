@@ -1,111 +1,26 @@
-import Routes from './src/Router';
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import 'react-native-gesture-handler';
+import React from 'react';
+import { StyleSheet } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import Connexion from './connexion';
 
-import { LinearGradient } from "expo-linear-gradient";
-import { Image } from "react-native";
-import { useState } from "react";
-import { TextInput } from "react-native";
-import { TouchableOpacity } from "react-native";
-import { Alert } from "react-native";
+const Stack = createStackNavigator();
 
-export default function App() {
-  const [login, setLogin] = useState("");
-  const [password, setPassword] = useState("");
+class App extends React.Component {
+  render() {
+    return (
+      <NavigationContainer>
+        <Stack.Navigator>
+          <Stack.Screen
+            name="connexion"
+            options={{ headerShown: false }}
+            component={Connexion}
+          />
+        </Stack.Navigator>
+      </NavigationContainer>
+    );
+  }
+};
 
-  const [count, setCount] = useState(0);
-  const onPress = () => setCount(prevCount => prevCount + 1);
-
-  return (
-    <View>
-      <LinearGradient
-        colors={["#5064CC", "#121B56", "#000000"]}
-        style={styles.background}>
-        <Image
-        style={styles.logo}
-        source={require('./assets/tromby.png')}
-        />
-        <Text style={styles.slogan}>Restons connectés !</Text>
-        <Text style={[styles.text, {marginRight: 252, marginTop: 255}]}>Identifiant</Text>
-        <TextInput
-          // placeholder="Login"
-          value={login}
-          onChangeText={val => setLogin(val)}
-          style={styles.loginPass}
-          autoCapitalize="none"
-          spellCheck={false}
-        />
-        <Text style={[styles.text, {marginRight: 228, marginTop: 30}]}>Mot de passe</Text>
-        <TextInput
-          // placeholder="Password"
-          value={password}
-          onChangeText={val => setPassword(val)}
-          style={styles.loginPass}
-          autoCapitalize="none"
-          spellCheck={false}
-          secureTextEntry={true}
-        />
-        <TouchableOpacity onPress={onPress}>
-          <View style={styles.button}>
-            <Text style={styles.buttonText}>Se connecter</Text>
-          </View>
-        </TouchableOpacity>
-      </LinearGradient>
-    </View>
-    // <Routes />
-  );
-}
-
-const styles = StyleSheet.create({
-  background: {
-    height: 1200,
-    width: 1200,
-    alignSelf: 'center',
-  },
-  logo: {
-    height: 75,
-    width: 200,
-    alignSelf: 'center',
-    marginTop: 40,
-    marginRight: 190,
-  },
-  text: {
-    color: 'silver',
-    fontSize: 16,
-    alignSelf: 'center',
-    marginRight: 284,
-  },
-  loginPass: {
-    height: 40,
-    width: 324,
-    alignSelf: 'center',
-    borderBottomWidth: 1,
-    borderBottomColor: 'silver',
-    color: 'white',
-  },
-  button: {
-    height: 40,
-    width: 225,
-    alignSelf: 'center',
-    backgroundColor: '#5064CC',
-    marginTop: 175,
-    borderRadius: 20,
-  },
-  buttonText: {
-    fontSize: 18,
-    fontFamily: 'normal',
-    color: 'white',
-    alignSelf: 'center',
-    marginTop: 6,
-  },
-  slogan: {
-    width: 300,
-    textAlign: 'center',
-    fontSize: 22,
-    fontFamily: 'notoserif',
-    color: 'white',
-    alignSelf: 'center',
-    top: 225,
-    position: 'absolute',
-  },
-});
+export default App;
