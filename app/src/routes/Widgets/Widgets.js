@@ -1,7 +1,8 @@
-import { View, ScrollView, Text } from 'react-native';
+import { View, ScrollView, Text, Image } from 'react-native';
 import WeatherReport from '../../components/Widgets/WeatherReport/WeatherReport';
 import FaceGame from '../../components/Widgets/FaceGame/FaceGame';
 import { heightScale, widthScale } from '../../utils/DimensionConverter/DimensionConverter';
+import Chat from '../../components/Widgets/Chat/Chat';
 
 const Widgets = ({ route, navigation }) => {
 
@@ -13,8 +14,11 @@ const Widgets = ({ route, navigation }) => {
         <View style={{ marginHorizontal: widthScale(50), paddingBottom: heightScale(180) }}>
           <View style={{ paddingTop: heightScale(10) }} />
           <WeatherReport />
-          <View style={{width: 300}}>
-            <FaceGame id='74'/>
+          <View>
+            <FaceGame id='74' />
+          </View>
+          <View>
+            <Chat id='74' />
           </View>
         </View>
       </ScrollView>
