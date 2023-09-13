@@ -95,163 +95,166 @@ const Trombinoscope = ({ route, navigation }) => {
   }, []);
 
   return (
-    <LinearGradient colors={["#5064CC", "#121B56", "#000000"]} style={{flex: 1}} >
-    <View style={styles.container}>
-      <View style={styles.header}>
-        <TouchableOpacity onPress={() => navigation.navigate("Profile")} style={styles.header.logo}>
-          <Image source={require("../../../assets/tromby.png")} style={styles.header.logo.image} />
-          <Text style={styles.header.logo.text}>Widget</Text>
-        </TouchableOpacity>
-        <TouchableOpacity onPress={() => navigation.navigate("Profile")} style={styles.header.image}>
-        <Image source={{
+    <LinearGradient colors={["#5064CC", "#121B56", "#000000"]} style={{ flex: 1 }}>
+      <View style={styles.container}>
+        <View style={styles.header}>
+          <TouchableOpacity onPress={() => navigation.navigate("Profile")} style={styles.header.logo}>
+            <Image source={require("../../../assets/tromby.png")} style={styles.header.logo.image} />
+            <Text style={styles.header.logo.text}>Widget</Text>
+          </TouchableOpacity>
+          <TouchableOpacity onPress={() => navigation.navigate("Profile")} style={styles.header.image}>
+            <Image
+              source={{
                 'method': 'GET',
                 'uri': `https://masurao.fr/api/employees/${myID}/image`,
-                headers: {'Content-Type': 'image/png',
-                'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
-                'Authorization': 'Bearer ' + acces_token,
-                'accept': 'image/png'}
-            }} style={styles.header.image.image} />
-        </TouchableOpacity>
-        <TextInput placeholder="Rechercher" style={styles.header.search} />
+                headers: {
+                  'Content-Type': 'image/png',
+                  'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
+                  'Authorization': 'Bearer ' + acces_token,
+                  'accept': 'image/png'
+                }
+              }}
+              style={styles.header.image.image}
+            />
+          </TouchableOpacity>
+          <TextInput placeholder="Rechercher" style={styles.header.search} />
+        </View>
+        <ScrollView style={styles.body}>
+          <View style={{ flex: 1, flexDirection: "row" }}>
+            <View style={styles.body.column}>
+              {renderCards(0)}
+            </View>
+            <View style={styles.body.column}>
+              <View style={styles.body.column.square}>
+                <Text style={{ fontSize: widthScale(30), fontWeight: "bold" }}>15h42</Text><Text />
+                <Text style={{ fontSize: widthScale(20), fontWeight: "bold" }}>Mardi</Text>
+                <Text style={{ fontSize: widthScale(16), fontWeight: "bold" }}>15 Décembre 2023</Text>
+              </View>
+              {renderCards(1)}
+            </View>
+          </View>
+        </ScrollView>
       </View>
-      <ScrollView style={styles.body}>
-        <View style={{flex: 1, flexDirection: "row"}}>
-
-        <View style={styles.body.column}>
-          {renderCards(0)}
-        </View>
-        <View style={styles.body.column}>
-          <View style={styles.body.column.square}>
-            <Text style={{fontSize: 30, fontWeight: "bold"}}>15h42</Text><Text/>
-            <Text style={{fontSize: 20, fontWeight: "bold"}}>Mardi</Text>
-            <Text style={{fontSize: 16, fontWeight: "bold"}}>15 Décembre 2023</Text>
-          </View>
-            {renderCards(1)}
-          </View>
-        </View>
-      </ScrollView>
-    </View>
-    <View style={styles.navbar}>
-      <TouchableOpacity>
-        <Image source={require("../../../assets/trombi.png")} style={{width: 40, height: 40, tintColor: "#FFF"}} />
-      </TouchableOpacity>
-      <TouchableOpacity>
-        <Image source={require("../../../assets/widget.png")} style={{width: 30, height: 30, tintColor: "#FFF"}} />
-      </TouchableOpacity>
-      <TouchableOpacity>
-        <Image source={require("../../../assets/profil.png")} style={{width: 25, height: 25, tintColor: "#FFF"}} />
-      </TouchableOpacity>
-    </View>
+      <View style={styles.navbar}>
+        <TouchableOpacity>
+          <Image source={require("../../../assets/trombi.png")} style={{ width: widthScale(40), height: heightScale(40), tintColor: "#FFF" }} />
+        </TouchableOpacity>
+        <TouchableOpacity>
+          <Image source={require("../../../assets/widget.png")} style={{ width: widthScale(30), height: heightScale(30), tintColor: "#FFF" }} />
+        </TouchableOpacity>
+        <TouchableOpacity>
+          <Image source={require("../../../assets/profil.png")} style={{ width: widthScale(25), height: heightScale(25), tintColor: "#FFF" }} />
+        </TouchableOpacity>
+      </View>
     </LinearGradient>
   );
 }
 
 styles = StyleSheet.create({
-    container: {
-        width: "100%",
-        alignItems: "center",
-    },
-    header: {
-      height: heightScale(180),
+  container: {
       width: "100%",
+      alignItems: "center",
+  },
+  header: {
+    height: heightScale(180),
+    width: "100%",
+    image: {
+      position: "absolute",
+      right: widthScale(20),
+      top: heightScale(20),
       image: {
-        position: "absolute",
-        right: widthScale(20),
-        top: heightScale(20),
-        image: {
-          width: 80,
-          height: 80,
-          resizeMode: "contain",
-          borderRadius: 50,
-        },
+        width: widthScale(80),
+        height: heightScale(80),
+        resizeMode: "contain",
+        borderRadius: widthScale(50),
       },
-      logo: {
+    },
+    logo: {
+      position: "absolute",
+      left: widthScale(20),
+      top: heightScale(0),
+      image: {
+        width: widthScale(150),
+        height: heightScale(100),
+        resizeMode: "contain",
+      },
+      text: {
+        color: "white",
+        fontSize: widthScale(20),
+        alignSelf: "center",
+        bottom: 0,
         position: "absolute",
-        left: widthScale(20),
-        top: heightScale(0),
-        image: {
-          width: widthScale(150),
-          height: heightScale(100),
-          resizeMode: "contain",
+        right: widthScale(10),
+        width: widthScale(80),
+      },
+    },
+    search: {
+      position: "absolute",
+      left: widthScale(20),
+      bottom: heightScale(20),
+      backgroundColor: "#FFF",
+      width: widthScale(335),
+      alignSelf: "center",
+      height: heightScale(40),
+      borderRadius: widthScale(10),
+      paddingLeft: widthScale(10),
+      color: "#000",
+    }
+  },
+  body: {
+    column: {
+      paddingBottom: heightScale(250),
+      width: "50%",
+      alignItems: "center",
+      square: {
+        width: "80%",
+        height: heightScale(150),
+        backgroundColor: "#FFF",
+        borderRadius: widthScale(10),
+        margin: widthScale(20),
+        alignItems: "center",
+        justifyContent: "center",
+      },
+      vignette: {
+        width: "80%",
+        height: heightScale(330),
+        backgroundColor: "#FFF",
+        borderRadius: widthScale(10),
+        margin: widthScale(20),
+        padding: widthScale(3),
+        picture: {
+          width: "100%",
+          height: "75%",
+          alignSelf: "center",
+          borderRadius: widthScale(10),
         },
         text: {
-          color: "white",
-          fontSize: 20,
-          alignSelf: "center",
-          bottom: 0,
-          position: "absolute",
-          right: 10,
-          width: widthScale(80),
-        },
-      },
-      search: {
-        position: "absolute",
-        left: widthScale(20),
-        bottom: heightScale(20),
-        backgroundColor: "#FFF",
-        width: widthScale(335),
-        alignSelf: "center",
-        height: heightScale(40),
-        borderRadius: 10,
-        paddingLeft: widthScale(10),
-        color: "#000",
-      }
-    },
-    body: {
-      column: {
-        paddingBottom: heightScale(250),
-        width: "50%",
-        alignItems: "center",
-        square: {
-          width: "80%",
-          height: heightScale(150),
-          backgroundColor: "#FFF",
-          borderRadius: 10,
-          margin: 20,
-          alignItems: "center",
-          justifyContent: "center",
-
-        },
-        vignette: {
-          width: "80%",
-          height: heightScale(330),
-          backgroundColor: "#FFF",
-          borderRadius: 10,
-          margin: 20,
-          padding: "3%",
-          picture: {
-            width: "100%",
-            height: "75%",
-            alignSelf: "center",
-            borderRadius: 10,
-          },
-          text: {
-            fontSize: 18,
-            fontWeight: "bold",
-            color: "#777",
-          },
+          fontSize: widthScale(18),
+          fontWeight: "bold",
+          color: "#777",
         },
       },
     },
-    navbar: {
-      backgroundColor: "#121B56",
-      width: "100%",
-      height: heightScale(70),
-      flexDirection: "row",
-      alignItems: "center",
-      justifyContent: "space-around",
-      position: "absolute",
-      bottom: 0,
-      borderTopLeftRadius: 20,
-      borderTopRightRadius: 20,
-      shadowColor: "#000",
-      shadowOffset: {
-        width: 10,
-        height: 10,
-      },
-      shadowOpacity: 0.9,
-      shadowRadius: 9,
-    }
+  },
+  navbar: {
+    backgroundColor: "#121B56",
+    width: "100%",
+    height: heightScale(70),
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-around",
+    position: "absolute",
+    bottom: 0,
+    borderTopLeftRadius: widthScale(20),
+    borderTopRightRadius: widthScale(20),
+    shadowColor: "#000",
+    shadowOffset: {
+      width: widthScale(10),
+      height: widthScale(10),
+    },
+    shadowOpacity: 0.9,
+    shadowRadius: widthScale(9),
+  }
 })
 
 export default Trombinoscope;
