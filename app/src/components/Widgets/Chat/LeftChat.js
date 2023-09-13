@@ -50,7 +50,7 @@ const LeftChat = () => {
     { id: 1, name: 'Lilly' },
     { id: 42, name: 'Adil' },
     { id: 53, name: 'Kéziah' },
-  ];
+  ]; // A mettre les vrais
 
   return (
     <View>
