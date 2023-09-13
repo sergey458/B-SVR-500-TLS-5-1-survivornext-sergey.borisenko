@@ -1,12 +1,23 @@
-import { View, ScrollView, Text, StyleSheet, TouchableOpacity, TextInput, Image } from 'react-native';
+import { View, ScrollView, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
 import WeatherReport from '../../components/Widgets/WeatherReport/WeatherReport';
 import React, { useEffect, useState } from 'react';
 import { heightScale, widthScale } from '../../utils/DimensionConverter/DimensionConverter';
 import { LinearGradient, linearGradient } from 'expo-linear-gradient';
+import {Image} from "expo-image"
 
-const Card = ({ name, surname }) => (
+const Card = ({ name, surname, id }) => (
   <View style={styles.body.column.vignette}>
-    <View style={styles.body.column.vignette.picture} />
+      <Image
+              source={{
+                method: 'GET',
+                uri: `https://masurao.fr/api/employees/${id}/image`,
+                headers: {
+                  'Content-Type': 'image/png',
+                  'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
+                  'Authorization': 'Bearer ' + acces_token,
+                  'accept': 'image/png'
+                }
+              }} style={styles.body.column.vignette.picture}/>
     <Text>{name}</Text>
     <Text>{surname}</Text>
   </View>
@@ -18,24 +29,12 @@ const Trombinoscope = ({ route, navigation }) => {
 
   // const { token } = route.params;
 
-  const names = ["Bob", "Michel", "Hakim", "Alice", "Julie", "Sophie", "Paul", "Louis", "Thomas", "Marie", "Sarah", "Alex", "David", "Laura", "Emma", "Lucas", "Charlotte", "Léo", "Eva"];
-  const surnames = ["Dylan", "Lefevre", "Durant", "Martin", "Leroy", "Roux", "Dubois", "Garcia", "Lambert", "Lopez", "Moreau", "Perez", "Fournier", "Girard", "Leroux", "André", "Legrand", "Mercier", "Robin"];
-
   const [employeesList, setEmployeesList] = useState([]);
 
-  function make_employee_list() {
-    let employee_list = [];
-    employeesList.map((employee) => {
-      employee_list.push(employee);
-    });
-    return employee_list;
-  }
-
   const renderCards = (start) => {
-    const employee_list = make_employee_list();
-    return employee_list.map((employee_list, index) => {
+    return employeesList.map((employeesList, index) => {
       if (index % 2 === start) {
-        return <Card key={index} name={employee_list.name} surname={employee_list.surname} />;
+        return <Card key={index} name={employeesList.name} surname={employeesList.surname} id={employeesList.id} />;
       }
       return null;
     });
@@ -171,7 +170,6 @@ styles = StyleSheet.create({
           margin: 20,
           padding: "3%",
           picture: {
-            backgroundColor: "lightgray",
             width: "100%",
             height: "75%",
             alignSelf: "center",
