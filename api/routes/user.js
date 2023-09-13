@@ -114,4 +114,16 @@ router.get('/notifications/:id', isAuth, async (req, res, next) => {
   }
 })
 
+router.get('/reset/:id', isAuth, async (req, res, next) => {
+  try {
+    const { id } = req.params;
+    const user = await User.updateOne({ userId: id }, { notifications: 0 });
+    res.status(200).json({ message: "Notifications réinitialisées" });
+    console.log(`DONE: GET /api/user/reset/${id}`);
+  } catch (error) {
+    console.log(error);
+    res.status(400).json({ error });
+  }
+})
+
 export default router;
