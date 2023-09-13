@@ -1,11 +1,34 @@
-import { View, Text, Image, TextInput, ImageBackground, TouchableOpacity } from 'react-native';
+import { View, Text, Image, TextInput, ImageBackground, TouchableOpacity, ScrollView } from 'react-native';
 import { fontScale, heightScale, widthScale } from '../../../utils/DimensionConverter/DimensionConverter';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import CountDown from 'react-native-countdown-component';
 import AntIcon from "react-native-vector-icons/AntDesign";
 import { API_TOKEN, API_URL } from '../../../../config';
 
-const sendMessage = ({ id, message }) => {
+const sendMessage = (id, message, setMessage, allMessages, setAllMessages, index) => {
+
+  async function fetchGetMessage() {
+    try {
+      const result = await fetch(`${API_URL}api/message`, {
+        method: 'GET',
+        headers: {
+          "Content-Type": "application/json",
+          Accept: 'application/json',
+          Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk2MjU1NTY5fQ.06TIKBPagY23f5fExd_mYjoKpPtw4ZkpyhhLhzYLneA"
+        }
+      });
+      if (result.status == 200) {
+        const data = await result.json();
+        let messagesTmp = [];
+        for (let i = 0; i < data.length; i++)
+          messagesTmp.push({ text: data[i].text, id: data[i].userId, key: data[i]._id });
+        setAllMessages(messagesTmp);
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
   async function fetchSaveMessage() {
     try {
       const result = await fetch(`${API_URL}api/message`, {
@@ -21,23 +44,17 @@ const sendMessage = ({ id, message }) => {
         })
       });
       if (result.status == 200) {
-        console.log("PERFECT MAMEN");
-        // const data = await result.json();
-        // if (data.playedFG == true) {
-        //   setIsPlayed(true);
-        //   setTime(timeBeforeTomorrow());
-        // } else
-        //   setIsPlayed(false);
+        setMessage('');
+        fetchGetMessage();
       }
     } catch (error) {
       console.error(error);
     }
   }
   fetchSaveMessage();
-  console.log('ok');
 }
 
-const ChatTextPart = ({ id, message, setMessage }) => {
+const ChatTextPart = ({ id, message, setMessage, allMessages, setAllMessages, index, setIndex }) => {
   return (
     <View style={{ flexDirection: 'row', borderTopWidth: 1, borderColor: 'lightgrey', justifyContent: 'space-between', alignItems: 'center' }}>
       <View style={{ paddingLeft: widthScale(5) }}>
@@ -54,13 +71,23 @@ const ChatTextPart = ({ id, message, setMessage }) => {
           onChangeText={text => {
             setMessage(text);
           }}
-          onSubmitEditing={() => sendMessage(id, message)}
+          onSubmitEditing={() => {
+            if (message == '')
+              return;
+            sendMessage(id, message, setMessage, allMessages, setAllMessages, index);
+            setIndex(index + 1);
+          }}
           value={message}
           style={{ backgroundColor: "lightblue", borderRadius: widthScale(7), fontSize: fontScale(10), paddingLeft: widthScale(10), paddingRight: widthScale(10) }}
         />
       </View>
       <View style={{ paddingRight: widthScale(5) }}>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => {
+          if (message == '')
+            return;
+          sendMessage(id, message, setMessage, allMessages, setAllMessages, index);
+          setIndex(index + 1);
+        }}>
           <AntIcon name="caretright" color={"lightblue"} size={widthScale(15)} />
         </TouchableOpacity>
       </View>
@@ -70,6 +97,35 @@ const ChatTextPart = ({ id, message, setMessage }) => {
 
 const RightChat = ({ id }) => {
   const [message, setMessage] = useState('');
+  const [allMessages, setAllMessages] = useState([]);
+  const [index, setIndex] = useState(100);
+  const [isEdited, setIsEdited] = useState(false);
+  const scrollViewRef = useRef(null);
+
+  useEffect(() => {
+    async function fetchGetMessage() {
+      try {
+        const result = await fetch(`${API_URL}api/message`, {
+          method: 'GET',
+          headers: {
+            "Content-Type": "application/json",
+            Accept: 'application/json',
+            Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk2MjU1NTY5fQ.06TIKBPagY23f5fExd_mYjoKpPtw4ZkpyhhLhzYLneA"
+          }
+        });
+        if (result.status == 200) {
+          const data = await result.json();
+          let messagesTmp = [];
+          for (let i = 0; i < data.length; i++)
+            messagesTmp.push({ text: data[i].text, id: data[i].userId, key: data[i]._id });
+          setAllMessages(messagesTmp);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    }
+    fetchGetMessage();
+  }, []);
 
   const IconsPart = () => {
 
@@ -86,16 +142,19 @@ const RightChat = ({ id }) => {
     )
   }
 
+  const scrollToBottom = () => {
+    if (scrollViewRef.current) {
+      scrollViewRef.current.scrollToEnd({ animated: false });
+    }
+  };
+
   const ChatBox = () => {
     return (
-      // <View style={{height: heightScale(250)}}>
-      <View>
-        <Message id='1' message={"Bonjour comment tu vas mec ? tu suces ?"} />
-        <Message id='1' message={"Bonjour comment tu vas mec ? tu suces ?"} />
-        <Message id='1' message={"Bonjour comment tu vas mec ? tu suces ?"} />
-        <Message id='1' message={"Bonjour comment tu vas mec ? tu suces ?"} />
-        <Message id='1' message={"Bonjour comment tu vas mec ? tu suces ?"} />
-      </View>
+      <ScrollView nestedScrollEnabled={true} ref={scrollViewRef} onLayout={scrollToBottom} style={{ height: heightScale(250) }}>
+        {allMessages.map(message => (
+          <Message key={message.key} id={message.id} message={message.text} />
+        ))}
+      </ScrollView>
     )
   }
 
@@ -137,11 +196,13 @@ const RightChat = ({ id }) => {
 
   return (
     <View style={{ flexDirection: 'column', borderLeftWidth: 1, borderColor: 'lightgrey', flex: 1 }}>
-      <View>
-        <IconsPart />
-        <ChatBox />
-        <ChatTextPart id={id} message={message} setMessage={setMessage} />
-      </View>
+      {allMessages != [] &&
+        <View>
+          <IconsPart />
+          <ChatBox />
+          <ChatTextPart id={id} message={message} setMessage={setMessage} allMessages={allMessages} setAllMessages={setAllMessages} index={index} setIndex={setIndex} />
+        </View>
+      }
     </View>
   )
 }

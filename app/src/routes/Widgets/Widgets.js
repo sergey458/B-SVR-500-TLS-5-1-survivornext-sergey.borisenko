@@ -17,6 +17,7 @@ const Widgets = ({ route, navigation }) => {
           <View>
             <FaceGame id='74' />
           </View>
+          <View style={{paddingBottom: heightScale(50)}}/>
           <View>
             <Chat id='74' />
           </View>

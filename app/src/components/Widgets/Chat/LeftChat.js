@@ -1,4 +1,4 @@
-import { View, Text, Image, StyleSheet, TextInput, ImageBackground } from 'react-native';
+import { View, Text, Image, StyleSheet, TextInput, ImageBackground, ScrollView } from 'react-native';
 import { fontScale, heightScale, widthScale } from '../../../utils/DimensionConverter/DimensionConverter';
 import { useState, useEffect } from 'react';
 import CountDown from 'react-native-countdown-component';
@@ -23,7 +23,7 @@ const PeopleIcon = ({ userId, isConnected, status }) => {
       }}
         style={{ width: widthScale(25), height: heightScale(25), borderRadius: widthScale(90) }} />
       {status && (
-        <CircleStatus isConnected={isConnected}/>
+        <CircleStatus isConnected={isConnected} />
       )}
     </View>
   )
@@ -32,7 +32,7 @@ const PeopleIcon = ({ userId, isConnected, status }) => {
 const PeopleDisplay = ({ id, name }) => {
   return (
     <View style={{ flexDirection: 'row', paddingBottom: heightScale(7), paddingTop: heightScale(7), paddingLeft: heightScale(7) }}>
-      <PeopleIcon userId={id} isConnected={true} status={true}/>
+      <PeopleIcon userId={id} isConnected={true} status={true} />
       <Text style={{
         paddingLeft: widthScale(7),
         paddingTop: heightScale(2),
@@ -54,9 +54,11 @@ const LeftChat = () => {
 
   return (
     <View>
-      {peopleData.map(person => (
-        <PeopleDisplay key={person.id} id={person.id} name={person.name} />
-      ))}
+      <ScrollView nestedScrollEnabled={true} style={{ height: heightScale(250) }}>
+        {peopleData.map(person => (
+          <PeopleDisplay key={person.id} id={person.id} name={person.name} />
+        ))}
+      </ScrollView>
     </View>
   )
 }
