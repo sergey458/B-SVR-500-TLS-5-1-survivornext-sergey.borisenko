@@ -1,5 +1,6 @@
 import { View, ScrollView, Text, StyleSheet, TouchableOpacity, TextInput, Image } from 'react-native';
 import WeatherReport from '../../components/Widgets/WeatherReport/WeatherReport';
+import React, { useEffect, useState } from 'react';
 import { heightScale, widthScale } from '../../utils/DimensionConverter/DimensionConverter';
 import { LinearGradient, linearGradient } from 'expo-linear-gradient';
 
@@ -11,12 +12,63 @@ const Card = ({ name, surname }) => (
   </View>
 );
 
+const acces_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk1NzM5MTI3fQ.axMoMzY7EyjAnOP0ZZJU0afOJcGld8VRsQ0QxsFepAM"
+
 const Trombinoscope = ({ route, navigation }) => {
 
   // const { token } = route.params;
 
-  const names = ["Bob", "Michel", "Hakim"];
-  const surnames = ["Dylan", "Lefrevre", "Durant"];
+  const names = ["Bob", "Michel", "Hakim", "Alice", "Julie", "Sophie", "Paul", "Louis", "Thomas", "Marie", "Sarah", "Alex", "David", "Laura", "Emma", "Lucas", "Charlotte", "Léo", "Eva"];
+  const surnames = ["Dylan", "Lefevre", "Durant", "Martin", "Leroy", "Roux", "Dubois", "Garcia", "Lambert", "Lopez", "Moreau", "Perez", "Fournier", "Girard", "Leroux", "André", "Legrand", "Mercier", "Robin"];
+
+  const [employeesList, setEmployeesList] = useState([]);
+
+  function make_employee_list() {
+    let employee_list = [];
+    employeesList.map((employee) => {
+      employee_list.push(employee);
+    });
+    return employee_list;
+  }
+
+  const renderCards = (start) => {
+    const employee_list = make_employee_list();
+    return employee_list.map((employee_list, index) => {
+      if (index % 2 === start) {
+        return <Card key={index} name={employee_list.name} surname={employee_list.surname} />;
+      }
+      return null;
+    });
+  };
+
+
+  async function get_employees() {
+    try {
+      let response = await fetch('https://masurao.fr/api/employees', {
+        method: 'GET',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
+          'Authorization': 'Bearer ' + acces_token
+        },
+      });
+      let json = await response.json();
+      console.log(json);
+      if (response.status === 200) {
+        console.log("ok employees");
+        employees = json.map((employee) => employee);
+        setEmployeesList(employees);
+      } else {
+        console.log('employees not ok');
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  }
+
+  useEffect(() => {
+    get_employees();
+  }, []);
 
   return (
     <LinearGradient colors={["#5064CC", "#121B56", "#000000"]} style={{flex: 1}} >
@@ -35,15 +87,11 @@ const Trombinoscope = ({ route, navigation }) => {
         <View style={{flex: 1, flexDirection: "row"}}>
 
         <View style={styles.body.column}>
-          {names.map((name, index) => (
-            <Card key={index} name={name} surname={surnames[index]} />
-          ))}
+          {renderCards(0)}
         </View>
-          <View style={styles.body.column}>
-            <View style={styles.body.column.square} />
-            {names.map((name, index) => (
-              <Card key={index} name={name} surname={surnames[index]} />
-            ))}
+        <View style={styles.body.column}>
+          <View style={styles.body.column.square} />
+            {renderCards(1)}
           </View>
         </View>
       </ScrollView>
