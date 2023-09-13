@@ -4,6 +4,7 @@ import React, { useEffect, useState } from 'react';
 import { heightScale, widthScale } from '../../utils/DimensionConverter/DimensionConverter';
 import { LinearGradient, linearGradient } from 'expo-linear-gradient';
 import {Image} from "expo-image"
+import { set } from 'date-fns';
 
 const Card = ({ name, surname, id }) => (
   <View style={styles.body.column.vignette}>
@@ -30,6 +31,7 @@ const Trombinoscope = ({ route, navigation }) => {
   // const { token } = route.params;
 
   const [employeesList, setEmployeesList] = useState([]);
+  const [myID, setMyID] = useState(0);
 
   const renderCards = (start) => {
     return employeesList.map((employeesList, index) => {
@@ -65,8 +67,31 @@ const Trombinoscope = ({ route, navigation }) => {
     }
   }
 
+  async function get_my_info() {
+    try {
+        let response = await fetch('https://masurao.fr/api/employees/me', {
+            method: 'GET',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
+                'Authorization': 'Bearer ' + acces_token
+            },
+        });
+        let json = await response.json();
+        console.log(json);
+        if (response.status === 200) {
+           setMyID(json.id);
+        } else {
+            console.log("pas ok");
+        }
+    } catch (error) {
+        console.error(error);
+    }
+}
+
   useEffect(() => {
     get_employees();
+    get_my_info();
   }, []);
 
   return (
@@ -78,7 +103,14 @@ const Trombinoscope = ({ route, navigation }) => {
           <Text style={styles.header.logo.text}>Widget</Text>
         </TouchableOpacity>
         <TouchableOpacity onPress={() => navigation.navigate("Profile")} style={styles.header.image}>
-          <Image source={require("../../../assets/Serge.jpg")} style={styles.header.image.image} />
+        <Image source={{
+                'method': 'GET',
+                'uri': `https://masurao.fr/api/employees/${myID}/image`,
+                headers: {'Content-Type': 'image/png',
+                'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
+                'Authorization': 'Bearer ' + acces_token,
+                'accept': 'image/png'}
+            }} style={styles.header.image.image} />
         </TouchableOpacity>
         <TextInput placeholder="Rechercher" style={styles.header.search} />
       </View>
@@ -213,11 +245,11 @@ styles = StyleSheet.create({
       borderTopRightRadius: 20,
       shadowColor: "#000",
       shadowOffset: {
-        width: 0,
-        height: 0,
+        width: 10,
+        height: 10,
       },
-      shadowOpacity: 0.25,
-      shadowRadius: 3.84,
+      shadowOpacity: 0.9,
+      shadowRadius: 9,
     }
 })
 
