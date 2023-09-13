@@ -20,7 +20,9 @@ const Trombinoscope = ({ route, navigation }) => {
         </TouchableOpacity>
         <TextInput placeholder="Rechercher" style={styles.header.search} />
       </View>
-      <ScrollView style={styles.body} horizontal={true}>
+      <ScrollView style={styles.body}>
+        <View style={{flex: 1, flexDirection: "row"}}>
+
         <View style={styles.body.column}>
           <View style={styles.body.column.vignette} />
           <View style={styles.body.column.vignette} />
@@ -35,6 +37,7 @@ const Trombinoscope = ({ route, navigation }) => {
           <View style={styles.body.column.vignette} />
 
 
+        </View>
         </View>
       </ScrollView>
     </View>
@@ -94,15 +97,13 @@ styles = StyleSheet.create({
       }
     },
     body: {
-      backgroundColor: "red",
       column: {
-        width: widthScale(180),
+        width: "50%",
         alignItems: "center",
-        backgroundColor: "blue",
         square: {
           width: "80%",
           height: heightScale(150),
-          backgroundColor: "yellow",
+          backgroundColor: "#FFF",
           borderRadius: 10,
           margin: 20,
 
@@ -110,7 +111,7 @@ styles = StyleSheet.create({
         vignette: {
           width: "80%",
           height: heightScale(300),
-          backgroundColor: "red",
+          backgroundColor: "#FFF",
           borderRadius: 10,
           margin: 20,
         },
