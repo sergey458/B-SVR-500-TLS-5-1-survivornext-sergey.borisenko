@@ -5,9 +5,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { LinearGradient } from "expo-linear-gradient";
 import { Image } from "react-native";
 import { useState } from "react";
-import { TextInput } from "react-native";
 import { TouchableOpacity } from "react-native";
-import { Alert } from "react-native";
 
 export default function App() {
   const [login, setLogin] = useState("");
@@ -24,8 +22,42 @@ export default function App() {
         style={styles.logo}
         source={require('./assets/tromby.png')}
         />
+        <Text style={styles.textLogo}> Profil </Text>
         <View style={styles.rectangle1}>
+          <Text style={styles.text}> Prénom </Text>
+          <Text style={styles.textEntered}> Sergelufenvonhoff Juinor fils de Patrick fierté du village </Text>
+          <Text style={[styles.text, {marginTop: '5%'}]}> Nom </Text>
+          <Text style={styles.textEntered}> Borison de Jollies Champs Fonsorbes sur Garonne </Text>
+          <Text style={[styles.text, {marginTop: '5%'}]}> Poste de travail </Text>
+          <Text style={[styles.textEntered, {height: '22%'}]}> Développeur logiciel et expert en technologies de l'information et du numérique </Text>
         </View>
+        <View style={styles.rectangle2}>
+          <Text style={[styles.text, {width: '100%'}]}> Email </Text>
+          <Text style={[styles.textEntered, {width: '100%', marginBottom: '3%'}]}> serge.borison.equipe_developpement@gmail.com </Text>
+          <Text style={[styles.text, {marginLeft: '9%'}]}> Date de naissance </Text>
+          <Text style={[styles.text, {marginLeft: '28%'}]}> Sexe </Text>
+          <View style={styles.textContainer}>
+            <Text style={styles.textEntered}> Première lune après la baby boom </Text>
+          </View>
+          <View style={styles.textContainer}>
+          <Text style={styles.textEntered}> Développeur app de Visualisation </Text>
+          </View>
+        </View>
+        <View style={styles.rectangle3}>
+          <Text style={styles.text}> Description </Text>
+          <Text style={[styles.textEntered, {height: '77%'}]}> Passioné par la programmation, je suis prêt à relever les plus difficiles défis. Je suis sérieux, j'apprends rapidement. Je peux vous assurer que je vais tout faire pour rendre un projet de qualité. Je suis autonome. Je communique facilement avec des clients. Je me tiens au cours des dernière avances en informatique. </Text>
+        </View>
+        <View style={styles.cercleP}>
+          <Image
+            style={styles.profilPhoto}
+            source={require('./assets/Serge.jpg')}
+          />
+        </View>
+        <TouchableOpacity onPress={onPress}>
+          <View style={styles.button}>
+            <Text style={styles.buttonText}>Retour</Text>
+          </View>
+        </TouchableOpacity>
       </LinearGradient>
     </View>
     // <Routes />
@@ -34,29 +66,56 @@ export default function App() {
 
 const styles = StyleSheet.create({
   background: {
-    height: 1200,
-    width: 1200,
+    height: '100%',
+    width: '100%',
     alignSelf: 'center',
   },
   logo: {
-    height: 75,
-    width: 200,
+    height: '10%',
+    width: '40%',
+    resizeMode: 'contain',
     alignSelf: 'center',
-    marginTop: 40,
-    marginRight: 190,
+    marginTop: '6%',
+    marginRight: '50%',
+  },
+  profilPhoto: {
+    height: '100%',
+    width: '100%',
+    resizeMode: 'contain',
+    borderRadius: 100,
+  },
+  textLogo: {
+    color: 'white',
+    fontSize: 18,
+    marginTop: '22%',
+    marginLeft: '19%',
+    position: 'absolute',
   },
   text: {
-    color: 'silver',
-    fontSize: 16,
-    alignSelf: 'center',
-    marginRight: 284,
+    color: 'grey',
+    fontSize: 14,
+    marginTop: '2%',
+    marginLeft: '2%',
+    textAlign: 'left',
+  },
+  textEntered: {
+    color: 'black',
+    fontSize: 18,
+    marginTop: '1%',
+    marginLeft: '2%',
+    textAlign: 'left',
+    height: 23,
+  },
+  textContainer: {
+    width: '50%',
+    alignItems: 'center',
   },
   button: {
-    height: 40,
-    width: 225,
+    height: '19%',
+    width: '45%',
     alignSelf: 'center',
     backgroundColor: '#5064CC',
-    marginTop: 175,
+    marginTop: '12%',
     borderRadius: 20,
   },
   buttonText: {
@@ -64,13 +123,43 @@ const styles = StyleSheet.create({
     fontFamily: 'normal',
     color: 'white',
     alignSelf: 'center',
-    marginTop: 6,
+    marginTop: 5,
   },
   rectangle1: {
-    height: 200,
-    width: 200,
+    height: '25%',
+    width: '90%',
     alignSelf: 'center',
     backgroundColor: 'white',
-    //marginTop: 30,
+    borderRadius: 10,
+    marginTop: '7%',
   },
+  rectangle2: {
+    height: '17%',
+    width: '90%',
+    alignSelf: 'center',
+    backgroundColor: 'white',
+    borderRadius: 10,
+    marginTop: '4%',
+
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+  },
+  rectangle3: {
+    height: '20%',
+    width: '90%',
+    alignSelf: 'center',
+    backgroundColor: 'white',
+    borderRadius: 10,
+    marginTop: '4%',
+  },
+  cercleP: {
+    height: '22%',
+    width: '44%',
+    borderRadius: 300,
+    backgroundColor: 'silver',
+    position: 'absolute',
+    marginTop: '10%',
+    alignSelf: 'flex-start',
+    marginLeft: '47%',
+  }
 });
