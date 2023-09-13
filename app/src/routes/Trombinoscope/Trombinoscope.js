@@ -89,7 +89,11 @@ const Trombinoscope = ({ route, navigation }) => {
           {renderCards(0)}
         </View>
         <View style={styles.body.column}>
-          <View style={styles.body.column.square} />
+          <View style={styles.body.column.square}>
+            <Text style={{fontSize: 30, fontWeight: "bold"}}>15h42</Text><Text/>
+            <Text style={{fontSize: 20, fontWeight: "bold"}}>Mardi</Text>
+            <Text style={{fontSize: 16, fontWeight: "bold"}}>15 Décembre 2023</Text>
+          </View>
             {renderCards(1)}
           </View>
         </View>
@@ -160,6 +164,8 @@ styles = StyleSheet.create({
           backgroundColor: "#FFF",
           borderRadius: 10,
           margin: 20,
+          alignItems: "center",
+          justifyContent: "center",
 
         },
         vignette: {
