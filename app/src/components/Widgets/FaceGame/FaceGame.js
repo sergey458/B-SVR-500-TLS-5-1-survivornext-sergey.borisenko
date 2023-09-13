@@ -2,6 +2,7 @@ import { View, Text, Image, TextInput, ImageBackground } from 'react-native';
 import { heightScale, widthScale } from '../../../utils/DimensionConverter/DimensionConverter';
 import { useState, useEffect } from 'react';
 import CountDown from 'react-native-countdown-component';
+import { API_TOKEN, API_URL } from '../../../../config';
 
 const image = { uri: "https://images3.alphacoders.com/677/677583.png" }
 
@@ -15,7 +16,7 @@ const FaceGame = ({ id }) => {
   useEffect(() => {
     async function fetchData() {
       try {
-        const result = await fetch(`http://10.15.192.96:3000/api/facegame`, {
+        const result = await fetch(`${API_URL}api/facegame`, {
           method: 'GET',
           headers: {
             Accept: 'application/json',
@@ -33,7 +34,7 @@ const FaceGame = ({ id }) => {
 
     async function isPlayedGameFetch() {
       try {
-        const result = await fetch(`http://10.15.192.96:3000/api/user/${id}`, {
+        const result = await fetch(`${API_URL}api/user/${id}`, {
           method: 'GET',
           headers: {
             "Content-Type": "application/json",
@@ -73,7 +74,7 @@ const FaceGame = ({ id }) => {
   async function finishedGame() {
     setValue("");
     try {
-      const result = await fetch(`http://10.15.192.96:3000/api/facegame`, {
+      const result = await fetch(`${API_URL}api/facegame`, {
         method: 'POST',
         headers: {
           "Content-Type": "application/json",
@@ -126,7 +127,7 @@ const FaceGame = ({ id }) => {
               method: 'GET',
               headers: {
                 Accept: 'image/png',
-                'X-Group-Authorization': '8rWfr_UZvzXrP1PhtkEWDqgYJXdm1fzN',
+                'X-Group-Authorization': API_TOKEN,
                 Authorization: 'Bearer ' + "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk2MjQwOTMxfQ.vxtxJJTR55QDPPmn3RVClyfzN35XQinlUrvGfJXf2ME"
               } // temporaire remplacer le token en brut par la variable token
             }}
