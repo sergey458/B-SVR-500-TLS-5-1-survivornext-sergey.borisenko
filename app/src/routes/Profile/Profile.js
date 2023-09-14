@@ -1,18 +1,66 @@
-import Routes from './src/Router';
+import Routes from '../../Router';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { LinearGradient } from "expo-linear-gradient";
-import { Image } from "react-native";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { TouchableOpacity } from "react-native";
+import {Image} from "expo-image"
+
 
 const Profil = ({ navigation }) => {
+
+  const acces_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk1NzM5MTI3fQ.axMoMzY7EyjAnOP0ZZJU0afOJcGld8VRsQ0QxsFepAM"
+
   const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
 
   const [count, setCount] = useState(0);
   const onPress = () => setCount(prevCount => prevCount + 1);
+
+
+  const [name, setName] = useState('');
+  const [surname, setSurname] = useState('');
+  const [work, setWork] = useState('');
+  const [email, setEmail] = useState('');
+  const [sexe, setSexe] = useState('');
+  const [bdate, setBdate] = useState('');
+  const [id, setId] = useState(0);
+
+  async function get_info() {
+      try {
+          let response = await fetch('https://masurao.fr/api/employees/me', {
+              method: 'GET',
+              headers: {
+                  'Content-Type': 'application/json',
+                  'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
+                  'Authorization': 'Bearer ' + acces_token
+              },
+          });
+          let json = await response.json();
+          console.log(json);
+          if (response.status === 200) {
+              console.log("ok");
+              setName(json.name);
+              setSurname(json.surname);
+              setWork(json.work);
+              setEmail(json.email);
+              setSexe(json.gender);
+              setBdate(json.birth_date);
+              setId(json.id);
+              console.log(name);
+          } else {
+              console.log("pas ok");
+          }
+      } catch (error) {
+          console.error(error);
+      }
+  }
+
+  useEffect(() => {
+      get_info();
+  }, []);
+
   return (
     <View>
       <LinearGradient
@@ -20,27 +68,27 @@ const Profil = ({ navigation }) => {
         style={styles.background}>
         <Image
         style={styles.logo}
-        source={require('./assets/tromby.png')}
+        source={require('../../../assets/tromby.png')}
         />
         <Text style={styles.textLogo}> Profil </Text>
         <View style={styles.rectangle1}>
           <Text style={styles.text}> Prénom </Text>
-          <Text style={styles.textEntered}> Sergelufenvonhoff Juinor fils de Patrick fierté du village </Text>
+          <Text style={styles.textEntered}> {name} </Text>
           <Text style={[styles.text, {marginTop: '5%'}]}> Nom </Text>
-          <Text style={styles.textEntered}> Borison de Jollies Champs Fonsorbes sur Garonne </Text>
+          <Text style={styles.textEntered}> {surname} </Text>
           <Text style={[styles.text, {marginTop: '5%'}]}> Poste de travail </Text>
-          <Text style={[styles.textEntered, {height: '22%'}]}> Développeur logiciel et expert en technologies de l'information et du numérique </Text>
+          <Text style={[styles.textEntered, {height: '22%'}]}> {work} </Text>
         </View>
         <View style={styles.rectangle2}>
           <Text style={[styles.text, {width: '100%'}]}> Email </Text>
-          <Text style={[styles.textEntered, {width: '100%', marginBottom: '3%'}]}> serge.borison.equipe_developpement@gmail.com </Text>
+          <Text style={[styles.textEntered, {width: '100%', marginBottom: '3%'}]}> {email} </Text>
           <Text style={[styles.text, {marginLeft: '9%'}]}> Date de naissance </Text>
           <Text style={[styles.text, {marginLeft: '28%'}]}> Sexe </Text>
           <View style={styles.textContainer}>
-            <Text style={styles.textEntered}> Première lune après la baby boom </Text>
+            <Text style={styles.textEntered}> {bdate} </Text>
           </View>
           <View style={styles.textContainer}>
-          <Text style={styles.textEntered}> Développeur app de Visualisation </Text>
+          <Text style={styles.textEntered}> {sexe} </Text>
           </View>
         </View>
         <View style={styles.rectangle3}>
@@ -48,12 +96,21 @@ const Profil = ({ navigation }) => {
           <Text style={[styles.textEntered, {height: '77%'}]}> Passioné par la programmation, je suis prêt à relever les plus difficiles défis. Je suis sérieux, j'apprends rapidement. Je peux vous assurer que je vais tout faire pour rendre un projet de qualité. Je suis autonome. Je communique facilement avec des clients. Je me tiens au cours des dernière avances en informatique. </Text>
         </View>
         <View style={styles.cercleP}>
-          <Image
+        <Image
+              source={{
+                'method': 'GET',
+                'uri': `https://masurao.fr/api/employees/${id}/image`,
+                headers: {
+                  'Content-Type': 'image/png',
+                  'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
+                  'Authorization': 'Bearer ' + acces_token,
+                  'accept': 'image/png'
+                }
+              }}
             style={styles.profilPhoto}
-            source={require('./assets/Serge.jpg')}
           />
         </View>
-        <TouchableOpacity onPress={onPress}>
+        <TouchableOpacity onPress = {() => {navigation.navigate("trombinoscope")}}>
           <View style={styles.button}>
             <Text style={styles.buttonText}>Retour</Text>
           </View>
