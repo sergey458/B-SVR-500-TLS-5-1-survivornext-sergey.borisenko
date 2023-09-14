@@ -5,6 +5,7 @@ import { heightScale, widthScale } from '../../utils/DimensionConverter/Dimensio
 import { LinearGradient, linearGradient } from 'expo-linear-gradient';
 import {Image} from "expo-image"
 import { set } from 'date-fns';
+import { API_URL } from '../../../config';
 
 const Card = ({ name, surname, id }) => (
   <View style={styles.body.column.vignette}>
@@ -45,12 +46,12 @@ const Trombinoscope = ({ route, navigation }) => {
 
   async function get_employees() {
     try {
-      let response = await fetch('https://masurao.fr/api/employees', {
+      let response = await fetch(`${API_URL}api/user`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
           'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
-          'Authorization': 'Bearer ' + acces_token
+          'Authorization': acces_token
         },
       });
       let json = await response.json();
@@ -69,12 +70,12 @@ const Trombinoscope = ({ route, navigation }) => {
 
   async function get_my_info() {
     try {
-        let response = await fetch('https://masurao.fr/api/employees/me', {
+        let response = await fetch(`${API_URL}api/user/me`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
                 'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
-                'Authorization': 'Bearer ' + acces_token
+                'Authorization': acces_token
             },
         });
         let json = await response.json();
@@ -106,7 +107,7 @@ const Trombinoscope = ({ route, navigation }) => {
             <Image
               source={{
                 'method': 'GET',
-                'uri': `https://masurao.fr/api/employees/${myID}/image`,
+                'uri': `${API_URL}api/user/${myID}/image`,
                 headers: {
                   'Content-Type': 'image/png',
                   'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',

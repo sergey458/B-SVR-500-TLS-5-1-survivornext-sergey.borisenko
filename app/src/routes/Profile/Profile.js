@@ -6,6 +6,7 @@ import { LinearGradient } from "expo-linear-gradient";
 import { useState, useEffect } from "react";
 import { TouchableOpacity } from "react-native";
 import {Image} from "expo-image"
+import { API_URL } from '../../../config';
 
 
 const Profil = ({ navigation }) => {
@@ -29,12 +30,12 @@ const Profil = ({ navigation }) => {
 
   async function get_info() {
       try {
-          let response = await fetch('https://masurao.fr/api/employees/me', {
+          let response = await fetch(`${API_URL}api/user/me`, {
               method: 'GET',
               headers: {
                   'Content-Type': 'application/json',
                   'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
-                  'Authorization': 'Bearer ' + acces_token
+                  'Authorization': acces_token
               },
           });
           let json = await response.json();

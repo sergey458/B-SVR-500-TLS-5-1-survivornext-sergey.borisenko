@@ -8,6 +8,7 @@ import { useState } from "react";
 import { TextInput } from "react-native";
 import { TouchableOpacity } from "react-native";
 import { Alert } from "react-native";
+import { API_URL } from '../../../config';
 
 const Connexion = ({navigation}) => {
     const [loginIn, setLoginIn] = useState("");
@@ -17,11 +18,11 @@ const Connexion = ({navigation}) => {
       console.log(loginIn, passwordIn);
   
       try {
-        let response = await fetch('https://masurao.fr/api/employees/login', {
+        let response = await fetch(`${API_URL}api/user/login`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'X-Group-Authorization': '0cc45dd81469453a78c38a6cde435748'
+            'Accept': 'application/json'
           },
           body: JSON.stringify({
             email: loginIn,
