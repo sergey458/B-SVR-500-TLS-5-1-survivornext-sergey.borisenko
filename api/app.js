@@ -5,7 +5,7 @@ import messagesRoutes from "./routes/message.js";
 import fgRoutes from "./routes/facegame.js";
 import userRoutes from "./routes/user.js";
 import taskRoutes from "./routes/task.js";
-import bdRoutes from "./routes/news.js";
+import bdRoutes from "./routes/birthday.js";
 import newsRoutes from "./routes/news.js";
 
 const app = Express();
