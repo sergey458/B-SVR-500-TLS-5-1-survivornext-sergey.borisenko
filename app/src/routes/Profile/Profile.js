@@ -1,4 +1,4 @@
-import Routes from './src/Router';
+import Routes from '../../Router';
 import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 
@@ -20,7 +20,7 @@ const Profil = ({ navigation }) => {
         style={styles.background}>
         <Image
         style={styles.logo}
-        source={require('./assets/tromby.png')}
+        source={require('../../../assets/tromby.png')}
         />
         <Text style={styles.textLogo}> Profil </Text>
         <View style={styles.rectangle1}>
@@ -50,7 +50,7 @@ const Profil = ({ navigation }) => {
         <View style={styles.cercleP}>
           <Image
             style={styles.profilPhoto}
-            source={require('./assets/Serge.jpg')}
+            source={require('../../../assets/Serge.jpg')}
           />
         </View>
         <TouchableOpacity onPress={onPress}>
