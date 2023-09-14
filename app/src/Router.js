@@ -13,7 +13,7 @@ const Routes = () => {
 
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="NewsPage" screenOptions={{ animation: 'none' }}>
+      <Stack.Navigator initialRouteName="Widgets" screenOptions={{ animation: 'none' }}>
         <Stack.Screen
           name="Widgets"
           component={Widgets}

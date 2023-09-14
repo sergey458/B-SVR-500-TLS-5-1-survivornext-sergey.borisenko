@@ -2,6 +2,7 @@ import { View, Text, Image, TextInput, ImageBackground, ScrollView } from 'react
 import { API_URL } from '../../../config';
 import { useEffect, useState } from 'react';
 import { fontScale, heightScale, widthScale } from '../../utils/DimensionConverter/DimensionConverter';
+import Header from '../../components/Header/Header';
 
 const NewsPage = ({ route, navigation }) => {
   // const { token } = route.params;
@@ -46,7 +47,6 @@ const NewsPage = ({ route, navigation }) => {
         });
         if (result.status == 200) {
           const data = await result.json();
-          console.log(data);
           setAllNews(data);
         }
       } catch (error) {
@@ -57,14 +57,17 @@ const NewsPage = ({ route, navigation }) => {
   }, []);
 
   return (
-    <ScrollView style={{ paddingTop: heightScale(50), paddingLeft: widthScale(10), paddingRight: widthScale(10)}}>
-      {allNews.map((info, index) => (
-        <View key={index}>
-          <InfoCard title={info.title} description={info.text} name={info.userName} image={info.image} id={info._id} />
-          <View style={{ paddingBottom: widthScale(40) }} />
-        </View>
-      ))}
-    </ScrollView>
+    <View>
+      <Header routeName="Widgets"/>
+      <ScrollView style={{ paddingTop: heightScale(15), paddingLeft: widthScale(10), paddingRight: widthScale(10)}}>
+        {allNews.map((info, index) => (
+          <View key={index}>
+            <InfoCard title={info.title} description={info.text} name={info.userName} image={info.image} id={info._id} />
+            <View style={{ paddingBottom: (index == allNews.length - 1) ? widthScale(120) : widthScale(40) }} />
+          </View>
+        ))}
+      </ScrollView>
+    </View>
   )
 }
 
