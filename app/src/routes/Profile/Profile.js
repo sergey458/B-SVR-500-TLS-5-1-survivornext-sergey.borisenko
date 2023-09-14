@@ -9,9 +9,14 @@ import {Image} from "expo-image"
 import { API_URL } from '../../../config';
 
 
-const Profil = ({ navigation }) => {
+const Profil = ({ navigation, route }) => {
 
-  const acces_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk1NzM5MTI3fQ.axMoMzY7EyjAnOP0ZZJU0afOJcGld8VRsQ0QxsFepAM"
+  const jToken = route.params;
+  //const acces_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk1NzM5MTI3fQ.axMoMzY7EyjAnOP0ZZJU0afOJcGld8VRsQ0QxsFepAM"
+  const token = jToken;
+  console.log("serge");
+  console.log(token);
+  console.log("serge");
 
   const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
@@ -35,7 +40,7 @@ const Profil = ({ navigation }) => {
               headers: {
                   'Content-Type': 'application/json',
                   'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
-                  'Authorization': acces_token
+                  'Authorization': token.json
               },
           });
           let json = await response.json();
@@ -104,7 +109,7 @@ const Profil = ({ navigation }) => {
                 headers: {
                   'Content-Type': 'image/png',
                   'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
-                  'Authorization': 'Bearer ' + acces_token,
+                  'Authorization': 'Bearer ' + token.json,
                   'accept': 'image/png'
                 }
               }}

@@ -29,11 +29,15 @@ const Connexion = ({navigation}) => {
             password: passwordIn,
           }),
         });
-        let json = await response.json();
+        const json = await response.json();
+        console.log("ici");
         console.log(json);
+        console.log("ici");
         if (response.status === 200) {
           console.log("bob");
-          navigation.navigate('profil');
+          navigation.navigate('profil', {
+            json: json.access_token
+          });
         } else {
           console.log('Identifiant ou Mot de pass incorrects');
         }
