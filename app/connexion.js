@@ -7,14 +7,42 @@ import { Image } from "react-native";
 import { useState } from "react";
 import { TextInput } from "react-native";
 import { TouchableOpacity } from "react-native";
-import { Alert } from "react-native";
 
-export default function Connexion() {
-  const [login, setLogin] = useState("");
-  const [password, setPassword] = useState("");
+// import React from 'react';
+// import { Component } from 'react';
+// import ReactDOM from 'react-dom';
 
-  const [count, setCount] = useState(0);
-  const onPress = () => setCount(prevCount => prevCount + 1);
+const Connexion = ({navigation}) => {
+  const [loginIn, setLoginIn] = useState("");
+  const [passwordIn, setPasswordIn] = useState("");
+
+  async function Login() {
+    console.log(loginIn, passwordIn);
+
+    try {
+      let response = await fetch('https://masurao.fr/api/employees/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-Group-Authorization': '0cc45dd81469453a78c38a6cde435748'
+        },
+        body: JSON.stringify({
+          email: loginIn,
+          password: passwordIn,
+        }),
+      });
+      let json = await response.json();
+      console.log(json);
+      if (response.status === 200) {
+        console.log("bob");
+        navigation.navigate('profil');
+      } else {
+        console.log('Identifiant ou Mot de pass incorrects');
+      }
+    } catch (error) {
+        console.error(error);
+    }
+  }
 
   return (
     <View>
@@ -29,8 +57,8 @@ export default function Connexion() {
         <Text style={[styles.text, {marginRight: 252, marginTop: 255}]}>Identifiant</Text>
         <TextInput
           // placeholder="Login"
-          value={login}
-          onChangeText={val => setLogin(val)}
+          value={loginIn}
+          onChangeText={val => setLoginIn(val)}
           style={styles.loginPass}
           autoCapitalize="none"
           spellCheck={false}
@@ -38,14 +66,14 @@ export default function Connexion() {
         <Text style={[styles.text, {marginRight: 228, marginTop: 30}]}>Mot de passe</Text>
         <TextInput
           // placeholder="Password"
-          value={password}
-          onChangeText={val => setPassword(val)}
+          value={passwordIn}
+          onChangeText={val => setPasswordIn(val)}
           style={styles.loginPass}
           autoCapitalize="none"
           spellCheck={false}
           secureTextEntry={true}
         />
-        <TouchableOpacity onPress={onPress}>
+        <TouchableOpacity onPress={Login}>
           <View style={styles.button}>
             <Text style={styles.buttonText}>Se connecter</Text>
           </View>
@@ -109,3 +137,5 @@ const styles = StyleSheet.create({
     position: 'absolute',
   },
 });
+
+export default Connexion;
