@@ -4,6 +4,7 @@ import FaceGame from '../../components/Widgets/FaceGame/FaceGame';
 import { heightScale, widthScale } from '../../utils/DimensionConverter/DimensionConverter';
 import Chat from '../../components/Widgets/Chat/Chat';
 import Birthday from '../../components/Widgets/Birthday/Birthday';
+import News from '../../components/Widgets/News/News';
 
 const Widgets = ({ route, navigation }) => {
 
@@ -19,8 +20,11 @@ const Widgets = ({ route, navigation }) => {
             <FaceGame id='74' />
           </View>
           <View style={{paddingBottom: heightScale(50)}}/>
-          <View>
+          <View style={{paddingBottom: heightScale(50)}}>
             <Chat id='74' />
+          </View>
+          <View>
+            <News id='74'/>
           </View>
           <View>
             <Birthday />

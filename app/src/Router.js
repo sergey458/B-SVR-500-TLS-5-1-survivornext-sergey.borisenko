@@ -2,6 +2,7 @@ import React from 'react'
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import Widgets from "./routes/Widgets/Widgets";
+import NewsPage from './routes/Widgets/NewsPage';
 import Trombinoscope from './routes/Trombinoscope/Trombinoscope';
 // import Trombinoscope from "./routes/Trombinoscope/Trombinoscope";
 // import Login from "./routes/Login/Login";
@@ -13,7 +14,7 @@ const Routes = () => {
 
   return (
     <NavigationContainer>
-      <Stack.Navigator initialRouteName="Login" screenOptions={{ animation: 'none' }}>
+      <Stack.Navigator initialRouteName="Widgets" screenOptions={{ animation: 'none' }}>
         <Stack.Screen
           name="Trobinoscope"
           component={Trombinoscope}
@@ -21,9 +22,9 @@ const Routes = () => {
             headerShown: false,
           }}
         />
-        {/* <Stack.Screen
-          name="Login"
-          component={Login}
+        <Stack.Screen
+          name="NewsPage"
+          component={NewsPage}
           options={{
             headerShown: false,
           }}
@@ -31,6 +32,13 @@ const Routes = () => {
         <Stack.Screen
           name="Widgets"
           component={Widgets}
+          options={{
+            headerShown: false,
+          }}
+        />
+        {/* <Stack.Screen
+          name="Login"
+          component={Login}
           options={{
             headerShown: false,
           }}

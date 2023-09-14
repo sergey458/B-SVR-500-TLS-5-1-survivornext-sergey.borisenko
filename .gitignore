@@ -35,4 +35,8 @@ yarn-error.*
 *.tsbuildinfo
 package-lock.json
 
+.env*.local
+
 config.js
+
+.idea
