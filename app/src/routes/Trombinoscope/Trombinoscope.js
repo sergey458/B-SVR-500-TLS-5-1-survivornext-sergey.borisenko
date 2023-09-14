@@ -102,7 +102,7 @@ const Trombinoscope = ({ route, navigation }) => {
             <Image source={require("../../../assets/tromby.png")} style={styles.header.logo.image} />
             <Text style={styles.header.logo.text}>Widget</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => navigation.navigate("Profile")} style={styles.header.image}>
+          <TouchableOpacity onPress = {() => {navigation.navigate("profil")}} style={styles.header.image}>
             <Image
               source={{
                 'method': 'GET',

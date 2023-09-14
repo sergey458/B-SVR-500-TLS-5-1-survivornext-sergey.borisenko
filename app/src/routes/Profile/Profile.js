@@ -53,7 +53,7 @@ const Profil = ({ navigation }) => {
             source={require('../../../assets/Serge.jpg')}
           />
         </View>
-        <TouchableOpacity onPress={onPress}>
+        <TouchableOpacity onPress = {() => {navigation.navigate("trombinoscope")}}>
           <View style={styles.button}>
             <Text style={styles.buttonText}>Retour</Text>
           </View>
