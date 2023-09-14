@@ -5,6 +5,7 @@ import { heightScale, widthScale } from '../../utils/DimensionConverter/Dimensio
 import Chat from '../../components/Widgets/Chat/Chat';
 import Birthday from '../../components/Widgets/Birthday/Birthday';
 import News from '../../components/Widgets/News/News';
+import ToDoList from '../../components/Widgets/ToDoList/ToDoList';
 
 const Widgets = ({ route, navigation }) => {
 
@@ -28,6 +29,9 @@ const Widgets = ({ route, navigation }) => {
           </View>
           <View>
             <Birthday />
+          </View>
+          <View>
+            <ToDoList />
           </View>
         </View>
       </ScrollView>
