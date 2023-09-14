@@ -29,16 +29,16 @@ const Routes = () => {
             headerShown: false,
           }}
         />
-        {/* <Stack.Screen
-          name="Login"
-          component={Login}
+        <Stack.Screen
+          name="Widgets"
+          component={Widgets}
           options={{
             headerShown: false,
           }}
         />
-        <Stack.Screen
-          name="Widgets"
-          component={Widgets}
+        {/* <Stack.Screen
+          name="Login"
+          component={Login}
           options={{
             headerShown: false,
           }}

@@ -7,6 +7,7 @@ import Header from '../../components/Header/Header';
 const NewsPage = ({ route, navigation }) => {
   // const { token } = route.params;
   const [allNews, setAllNews] = useState([]);
+  const { setNbrNotif } = route.params;
 
   const InfoCard = ({ title, name, description, id, image }) => {
     return (
@@ -58,7 +59,7 @@ const NewsPage = ({ route, navigation }) => {
 
   return (
     <View>
-      <Header routeName="Widgets"/>
+      <Header routeName="Widgets" setValue={setNbrNotif}/>
       <ScrollView style={{ paddingTop: heightScale(15), paddingLeft: widthScale(10), paddingRight: widthScale(10)}}>
         {allNews.map((info, index) => (
           <View key={index}>

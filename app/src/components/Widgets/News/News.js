@@ -63,7 +63,6 @@ const News = ({id}) => {
   }, []);
 
   async function fetchSetNotifChecked() {
-    console.log(id);
     try {
       const result = await fetch(`${API_URL}api/user/reset/${id}`, {
         method: 'GET',
@@ -82,10 +81,16 @@ const News = ({id}) => {
     }
   }
 
+  const functionX = (newValue) => {
+   setNbrNotif(newValue);
+ };
+
   return (
     <TouchableOpacity onPress={() => {
       fetchSetNotifChecked();
-      navigation.navigate('NewsPage');
+      navigation.navigate('NewsPage', {
+        setNbrNotif: (value) => functionX(value),
+      });
     }}>
     {nbrNotif > 0 &&
       <CircleStatus nbrNotif={nbrNotif}/>
