@@ -7,15 +7,26 @@ const NewsPage = ({ route, navigation }) => {
   // const { token } = route.params;
   const [allNews, setAllNews] = useState([]);
 
-  const InfoCard = ({ title, name, description, key, image }) => {
+  const InfoCard = ({ title, name, description, id, image }) => {
     return (
-      <View style={{ flexDirection: 'row', borderWidth: 1 }} key={key}>
+      <View style={{ flex: 1, flexDirection: 'row'}} key={id}>
         <View>
           <Image source={{ uri: image }} style={{ width: widthScale(125), height: heightScale(75) }} />
         </View>
-        <View>
-          <Text style={{ fontSize: fontScale(5) }}>
+        <View style={{flexDirection: 'column', paddingLeft: widthScale(10)}}>
+          <Text style={{ fontSize: fontScale(12), width: '90%', textDecorationLine: 'underline', }}>
             {title}
+          </Text>
+          <View style={{paddingTop: heightScale(2), flexDirection: 'row'}}>
+            <Text style={{ fontSize: fontScale(10), paddingRight: widthScale(5), color: '#fcba03' }}>
+              Par
+            </Text>
+            <Text style={{ fontSize: fontScale(10), paddingBottom: heightScale(10) }}>
+              {name}
+            </Text>
+          </View>
+          <Text style={{ fontSize: fontScale(9), width: '80%', color: 'grey'}}>
+            {description}
           </Text>
         </View>
       </View>
@@ -46,11 +57,11 @@ const NewsPage = ({ route, navigation }) => {
   }, []);
 
   return (
-    <ScrollView style={{ paddingTop: heightScale(50), paddingLeft: widthScale(10) }}>
-      {allNews.map(info => (
-        <View>
-          <InfoCard title={info.title} description={info.text} name={info.userName} image={info.image} key={info._id} />
-          <View style={{ paddingBottom: widthScale(50) }} />
+    <ScrollView style={{ paddingTop: heightScale(50), paddingLeft: widthScale(10), paddingRight: widthScale(10)}}>
+      {allNews.map((info, index) => (
+        <View key={index}>
+          <InfoCard title={info.title} description={info.text} name={info.userName} image={info.image} id={info._id} />
+          <View style={{ paddingBottom: widthScale(40) }} />
         </View>
       ))}
     </ScrollView>
