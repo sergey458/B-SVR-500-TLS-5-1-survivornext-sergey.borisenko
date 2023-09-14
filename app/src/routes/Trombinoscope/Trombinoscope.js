@@ -107,7 +107,7 @@ const Trombinoscope = ({ route, navigation }) => {
             <Image
               source={{
                 'method': 'GET',
-                'uri': `${API_URL}api/user/${myID}/image`,
+                'uri': `https://masurao.fr/api/employees/${myID}/image`,
                 headers: {
                   'Content-Type': 'image/png',
                   'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',

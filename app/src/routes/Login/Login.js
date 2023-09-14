@@ -33,7 +33,7 @@ const Connexion = ({navigation}) => {
         console.log(json);
         if (response.status === 200) {
           console.log("bob");
-          navigation.navigate('profil');
+          navigation.navigate('trombinoscope');
         } else {
           console.log('Identifiant ou Mot de pass incorrects');
         }
