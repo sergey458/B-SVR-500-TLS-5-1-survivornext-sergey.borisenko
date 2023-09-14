@@ -3,6 +3,7 @@ import WeatherReport from '../../components/Widgets/WeatherReport/WeatherReport'
 import FaceGame from '../../components/Widgets/FaceGame/FaceGame';
 import { heightScale, widthScale } from '../../utils/DimensionConverter/DimensionConverter';
 import Chat from '../../components/Widgets/Chat/Chat';
+import Birthday from '../../components/Widgets/Birthday/Birthday';
 
 const Widgets = ({ route, navigation }) => {
 
@@ -20,6 +21,9 @@ const Widgets = ({ route, navigation }) => {
           <View style={{paddingBottom: heightScale(50)}}/>
           <View>
             <Chat id='74' />
+          </View>
+          <View>
+            <Birthday />
           </View>
         </View>
       </ScrollView>
