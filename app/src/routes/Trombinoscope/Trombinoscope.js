@@ -3,7 +3,7 @@ import WeatherReport from '../../components/Widgets/WeatherReport/WeatherReport'
 import React, { useEffect, useState } from 'react';
 import { heightScale, widthScale } from '../../utils/DimensionConverter/DimensionConverter';
 import { LinearGradient, linearGradient } from 'expo-linear-gradient';
-import {Image} from "react-native"
+import {Image} from "expo-image"
 import { set } from 'date-fns';
 
 const Card = ({ name, surname, id }) => (
