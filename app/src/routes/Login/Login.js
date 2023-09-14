@@ -9,7 +9,8 @@ import { TextInput } from "react-native";
 import { TouchableOpacity } from "react-native";
 import { Alert } from "react-native";
 
-export default function Connexion() {
+const Connexion = ({ route, navigation }) => {
+
   const [login, setLogin] = useState("");
   const [password, setPassword] = useState("");
 
@@ -45,7 +46,7 @@ export default function Connexion() {
           spellCheck={false}
           secureTextEntry={true}
         />
-        <TouchableOpacity onPress={onPress}>
+        <TouchableOpacity onPress = {() => {navigation.navigate("trombinoscope")}}>
           <View style={styles.button}>
             <Text style={styles.buttonText}>Se connecter</Text>
           </View>
@@ -109,3 +110,5 @@ const styles = StyleSheet.create({
     position: 'absolute',
   },
 });
+
+export default Connexion;
