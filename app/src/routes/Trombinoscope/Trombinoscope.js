@@ -120,11 +120,11 @@ const Trombinoscope = ({ route, navigation }) => {
     <LinearGradient colors={["#5064CC", "#121B56", "#000000"]} style={{ flex: 1 }}>
       <View style={styles.container}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation.navigate("Profil", { token })} style={styles.header.logo}>
+          <TouchableOpacity onPress={() => navigation.navigate("Profil", { token, userId: myID })} style={styles.header.logo}>
             <Image source={require("../../../assets/tromby.png")} style={styles.header.logo.image} />
             <Text style={styles.header.logo.text}>Widget</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress = {() => {navigation.navigate("Profil", { token })}} style={styles.header.image}>
+          <TouchableOpacity onPress = {() => {navigation.navigate("Profil", { token, userId: myID })}} style={styles.header.image}>
             <Image
               source={{
                 'method': 'GET',
@@ -158,13 +158,13 @@ const Trombinoscope = ({ route, navigation }) => {
         </ScrollView>
       </View>
       <View style={styles.navbar}>
-        <TouchableOpacity onPress={() => navigation.navigate('Trombinoscope', { token })} >
+        <TouchableOpacity>
           <Image source={require("../../../assets/trombi.png")} style={{ width: widthScale(40), height: heightScale(40), tintColor: "#FFF" }} />
         </TouchableOpacity>
         <TouchableOpacity onPress={() => navigation.navigate('Widgets', { token, id: myID })} >
           <Image source={require("../../../assets/widget.png")} style={{ width: widthScale(30), height: heightScale(30), tintColor: "#FFF" }} />
         </TouchableOpacity>
-        <TouchableOpacity onPress={() => navigation.navigate('Profil', { token, id: myID })} >
+        <TouchableOpacity onPress={() => navigation.navigate('Profil', { token, userId: myID })} >
           <Image source={require("../../../assets/profil.png")} style={{ width: widthScale(25), height: heightScale(25), tintColor: "#FFF" }} />
         </TouchableOpacity>
       </View>
@@ -172,7 +172,7 @@ const Trombinoscope = ({ route, navigation }) => {
   );
 }
 
-styles = StyleSheet.create({
+const styles = StyleSheet.create({
   container: {
       width: "100%",
       alignItems: "center",
