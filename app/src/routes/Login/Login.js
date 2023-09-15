@@ -1,5 +1,3 @@
-import Routes from '../../Router';
-import { StatusBar } from 'expo-status-bar';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { LinearGradient } from "expo-linear-gradient";
@@ -7,9 +5,9 @@ import { Image } from "react-native";
 import { useState } from "react";
 import { TextInput } from "react-native";
 import { TouchableOpacity } from "react-native";
-import { Alert } from "react-native";
+import { API_URL } from '../../../config';
 
-const Connexion = ({navigation}) => {
+const Login = ({ navigation }) => {
     const [loginIn, setLoginIn] = useState("");
     const [passwordIn, setPasswordIn] = useState("");
   
@@ -17,11 +15,11 @@ const Connexion = ({navigation}) => {
       console.log(loginIn, passwordIn);
   
       try {
-        let response = await fetch('https://masurao.fr/api/employees/login', {
+        let response = await fetch(`${API_URL}api/user/login`, {
           method: 'POST',
           headers: {
             'Content-Type': 'application/json',
-            'X-Group-Authorization': '0cc45dd81469453a78c38a6cde435748'
+            'Accept': 'application/json'
           },
           body: JSON.stringify({
             email: loginIn,
@@ -29,10 +27,9 @@ const Connexion = ({navigation}) => {
           }),
         });
         let json = await response.json();
-        console.log(json);
         if (response.status === 200) {
-          console.log("bob");
-          navigation.navigate('profil');
+          console.log("access_token", json.access_token);
+          navigation.navigate('Trombinoscope', { token: json.access_token });
         } else {
           console.log('Identifiant ou Mot de pass incorrects');
         }
@@ -135,4 +132,4 @@ const Connexion = ({navigation}) => {
     },
   });
   
-  export default Connexion;
+  export default Login;

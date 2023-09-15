@@ -5,10 +5,8 @@ import Widgets from "./routes/Widgets/Widgets";
 import NewsPage from './routes/Widgets/NewsPage';
 import Trombinoscope from './routes/Trombinoscope/Trombinoscope';
 import WeatherReport from "./routes/WeatherReport/WeatherReport";
-// import Trombinoscope from "./routes/Trombinoscope/Trombinoscope";
-// import Login from "./routes/Login/Login";
-// import Profile from './routes/Profile/Profile';
-// import UserPage from './routes/UserPage/UserPage';
+import Login from "./routes/Login/Login";
+import Profil from './routes/Profile/Profile';
 
 const Routes = () => {
   const Stack = createNativeStackNavigator();
@@ -17,7 +15,12 @@ const Routes = () => {
     <NavigationContainer>
       <Stack.Navigator initialRouteName="Widgets" screenOptions={{ animation: 'none' }}>
         <Stack.Screen
-          name="Trobinoscope"
+          name="Login"
+          options={{ headerShown: false }}
+          component={Login}
+        />
+        <Stack.Screen
+          name="Trombinoscope"
           component={Trombinoscope}
           options={{
             headerShown: false,
@@ -29,6 +32,11 @@ const Routes = () => {
           options={{
             headerShown: false,
           }}
+        />
+        <Stack.Screen
+          name="Profil"
+          options={{ headerShown: false }}
+          component={Profil}
         />
         <Stack.Screen
           name="Widgets"
@@ -44,29 +52,7 @@ const Routes = () => {
             headerShown: false,
           }}
         />
-        {/* <Stack.Screen
-          name="Login"
-          component={Login}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="Profile"
-          component={Profile}
-          options={{
-            headerShown: false,
-          }}
-        />
-        <Stack.Screen
-          name="UserPage"
-          component={UserPage}
-          options={{
-            headerShown: false,
-          }}
-        /> */}
       </Stack.Navigator>
-
     </NavigationContainer>
   );
 };

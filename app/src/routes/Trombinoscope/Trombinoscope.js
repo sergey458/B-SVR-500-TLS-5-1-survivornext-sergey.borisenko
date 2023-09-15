@@ -1,64 +1,70 @@
 import { View, ScrollView, Text, StyleSheet, TouchableOpacity, TextInput } from 'react-native';
-import WeatherReport from '../../components/Widgets/WeatherReport/WeatherReport';
 import React, { useEffect, useState } from 'react';
 import { heightScale, widthScale } from '../../utils/DimensionConverter/DimensionConverter';
-import { LinearGradient, linearGradient } from 'expo-linear-gradient';
+import { LinearGradient } from 'expo-linear-gradient';
 import {Image} from "expo-image"
-import { set } from 'date-fns';
+import { API_TOKEN, API_URL } from '../../../config';
 
-const Card = ({ name, surname, id }) => (
+const Card = ({ name, surname, id, token, navigation }) => (
   <View style={styles.body.column.vignette}>
+    <TouchableOpacity onPress={() => navigation.navigate('Profil', { token, userId: id })}>
       <Image
               source={{
                 method: 'GET',
                 uri: `https://masurao.fr/api/employees/${id}/image`,
                 headers: {
                   'Content-Type': 'image/png',
-                  'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
-                  'Authorization': 'Bearer ' + acces_token,
+                  'X-Group-Authorization': API_TOKEN,
+                  'Authorization': 'Bearer ' + token,
                   'accept': 'image/png'
                 }
               }} style={styles.body.column.vignette.picture}/>
     <Text style={styles.body.column.vignette.text}>{name}</Text>
     <Text style={styles.body.column.vignette.text}>{surname}</Text>
+    </TouchableOpacity>
   </View>
 );
 
-const acces_token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk1NzM5MTI3fQ.axMoMzY7EyjAnOP0ZZJU0afOJcGld8VRsQ0QxsFepAM"
-
 const Trombinoscope = ({ route, navigation }) => {
 
-  // const { token } = route.params;
+  const { token } = route.params;
 
   const [employeesList, setEmployeesList] = useState([]);
+  const [employeesFiltered, setEmployeesFiltered] = useState([]);
   const [myID, setMyID] = useState(0);
+  const [filter, setFilter] = useState('');
 
   const renderCards = (start) => {
-    return employeesList.map((employeesList, index) => {
+    return employeesFiltered.map((employeesFiltered, index) => {
       if (index % 2 === start) {
-        return <Card key={index} name={employeesList.name} surname={employeesList.surname} id={employeesList.id} />;
+        return <Card key={index} name={employeesFiltered.name} surname={employeesFiltered.surname} id={employeesFiltered.id} token={token} navigation={navigation} />;
       }
       return null;
     });
   };
 
+  useEffect(() => {
+    setEmployeesFiltered(employeesList.filter((employee) => {
+      const fullName = `${employee.name} ${employee.surname}`;
+      return fullName.toLowerCase().includes(filter.toLowerCase());
+    }));
+  }, [filter]);
 
   async function get_employees() {
     try {
-      let response = await fetch('https://masurao.fr/api/employees', {
+      let response = await fetch(`${API_URL}api/user`, {
         method: 'GET',
         headers: {
           'Content-Type': 'application/json',
-          'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
-          'Authorization': 'Bearer ' + acces_token
+          'Authorization': token
         },
       });
       let json = await response.json();
-      console.log(json);
       if (response.status === 200) {
         console.log("ok employees");
         employees = json.map((employee) => employee);
         setEmployeesList(employees);
+        setEmployeesFiltered(employees);
       } else {
         console.log('employees not ok');
       }
@@ -69,18 +75,17 @@ const Trombinoscope = ({ route, navigation }) => {
 
   async function get_my_info() {
     try {
-        let response = await fetch('https://masurao.fr/api/employees/me', {
+        let response = await fetch(`${API_URL}api/user/me`, {
             method: 'GET',
             headers: {
                 'Content-Type': 'application/json',
-                'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
-                'Authorization': 'Bearer ' + acces_token
+                'Authorization': token
             },
         });
         let json = await response.json();
         console.log(json);
         if (response.status === 200) {
-           setMyID(json.id);
+          setMyID(json.id);
         } else {
             console.log("pas ok");
         }
@@ -88,8 +93,25 @@ const Trombinoscope = ({ route, navigation }) => {
         console.error(error);
     }
 }
+  const [date, setDate] = useState('');
+  const [hour, setHour] = useState('');
+  const [day, setDay] = useState('');
+
+  const getTime = () => {
+    var day = new Date().getDay();
+    var date = new Date().getDate();
+    var month = new Date().getMonth() + 1;
+    var year = new Date().getFullYear();
+    var hours = new Date().getHours();
+    var min = new Date().getMinutes();
+    var sec = new Date().getSeconds();
+    setDay(day);
+    setHour(hours + 'h' + min);
+    setDate(date + '/' + month + '/' + year);
+  };
 
   useEffect(() => {
+    getTime();
     get_employees();
     get_my_info();
   }, []);
@@ -98,26 +120,26 @@ const Trombinoscope = ({ route, navigation }) => {
     <LinearGradient colors={["#5064CC", "#121B56", "#000000"]} style={{ flex: 1 }}>
       <View style={styles.container}>
         <View style={styles.header}>
-          <TouchableOpacity onPress={() => navigation.navigate("Profile")} style={styles.header.logo}>
+          <TouchableOpacity onPress={() => navigation.navigate("Profil", { token })} style={styles.header.logo}>
             <Image source={require("../../../assets/tromby.png")} style={styles.header.logo.image} />
             <Text style={styles.header.logo.text}>Widget</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress = {() => {navigation.navigate("profil")}} style={styles.header.image}>
+          <TouchableOpacity onPress = {() => {navigation.navigate("Profil", { token })}} style={styles.header.image}>
             <Image
               source={{
                 'method': 'GET',
                 'uri': `https://masurao.fr/api/employees/${myID}/image`,
                 headers: {
                   'Content-Type': 'image/png',
-                  'X-Group-Authorization': 'e-gTbp--nkdl_26AtxnHLGdonflCTbBOZ',
-                  'Authorization': 'Bearer ' + acces_token,
+                  'X-Group-Authorization': API_TOKEN,
+                  'Authorization': 'Bearer ' + token,
                   'accept': 'image/png'
                 }
               }}
               style={styles.header.image.image}
             />
           </TouchableOpacity>
-          <TextInput placeholder="Rechercher" style={styles.header.search} />
+          <TextInput placeholder="Rechercher" style={styles.header.search} value={filter} onChangeText={value => setFilter(value)} />
         </View>
         <ScrollView style={styles.body}>
           <View style={{ flex: 1, flexDirection: "row" }}>
@@ -126,9 +148,9 @@ const Trombinoscope = ({ route, navigation }) => {
             </View>
             <View style={styles.body.column}>
               <View style={styles.body.column.square}>
-                <Text style={{ fontSize: widthScale(30), fontWeight: "bold" }}>15h42</Text><Text />
-                <Text style={{ fontSize: widthScale(20), fontWeight: "bold" }}>Mardi</Text>
-                <Text style={{ fontSize: widthScale(16), fontWeight: "bold" }}>15 Décembre 2023</Text>
+                <Text style={{ fontSize: widthScale(30), fontWeight: "bold" }}>{hour}</Text>
+                <Text style={{ fontSize: widthScale(20), fontWeight: "bold" }}>{day == 1 ? "Lundi" : day == 2 ? "Mardi" : day == 3 ? "Mercredi" : day == 4 ? "Jeudi" : day == 5 ? "Vendredi" : day == 6 ? "Samedi" : "Dimanche"}</Text>
+                <Text style={{ fontSize: widthScale(16), fontWeight: "bold" }}>{date}</Text>
               </View>
               {renderCards(1)}
             </View>
@@ -136,13 +158,13 @@ const Trombinoscope = ({ route, navigation }) => {
         </ScrollView>
       </View>
       <View style={styles.navbar}>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.navigate('Trombinoscope', { token })} >
           <Image source={require("../../../assets/trombi.png")} style={{ width: widthScale(40), height: heightScale(40), tintColor: "#FFF" }} />
         </TouchableOpacity>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.navigate('Widgets', { token, id: myID })} >
           <Image source={require("../../../assets/widget.png")} style={{ width: widthScale(30), height: heightScale(30), tintColor: "#FFF" }} />
         </TouchableOpacity>
-        <TouchableOpacity>
+        <TouchableOpacity onPress={() => navigation.navigate('Profil', { token, id: myID })} >
           <Image source={require("../../../assets/profil.png")} style={{ width: widthScale(25), height: heightScale(25), tintColor: "#FFF" }} />
         </TouchableOpacity>
       </View>
