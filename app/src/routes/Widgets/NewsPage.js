@@ -59,7 +59,7 @@ const NewsPage = ({ route, navigation }) => {
 
   return (
     <View>
-      <Header routeName="Widgets" setValue={setNbrNotif}/>
+      <Header routeName="Widgets" setValue={setNbrNotif} pageName='Informations'/>
       <ScrollView style={{ paddingTop: heightScale(15), paddingLeft: widthScale(10), paddingRight: widthScale(10)}}>
         {allNews.map((info, index) => (
           <View key={index}>
