@@ -14,7 +14,7 @@ const CircleStatus = ({ nbrNotif }) => {
   )
 };
 
-const News = ({id}) => {
+const News = ({id, token}) => {
   const [firstNew, setFirstNew] = useState([]);
   const [nbrNotif, setNbrNotif] = useState(0);
   const navigation = useNavigation();
@@ -27,7 +27,7 @@ const News = ({id}) => {
           headers: {
             "Content-Type": "application/json",
             Accept: 'application/json',
-            Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk2MjU1NTY5fQ.06TIKBPagY23f5fExd_mYjoKpPtw4ZkpyhhLhzYLneA"
+            Authorization: token
           }
         });
         if (result.status == 200) {
@@ -46,7 +46,7 @@ const News = ({id}) => {
           headers: {
             "Content-Type": "application/json",
             Accept: 'application/json',
-            Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk2MjU1NTY5fQ.06TIKBPagY23f5fExd_mYjoKpPtw4ZkpyhhLhzYLneA"
+            Authorization: token
           }
         });
         if (result.status == 200) {
@@ -69,7 +69,7 @@ const News = ({id}) => {
         headers: {
           "Content-Type": "application/json",
           Accept: 'application/json',
-          Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk2MjU1NTY5fQ.06TIKBPagY23f5fExd_mYjoKpPtw4ZkpyhhLhzYLneA"
+          Authorization: token
         }
       });
       console.log(result.status);
@@ -82,14 +82,16 @@ const News = ({id}) => {
   }
 
   const functionX = (newValue) => {
-   setNbrNotif(newValue);
- };
+    setNbrNotif(newValue);
+  };
 
   return (
     <TouchableOpacity onPress={() => {
       fetchSetNotifChecked();
       navigation.navigate('NewsPage', {
         setNbrNotif: (value) => functionX(value),
+        token,
+        id
       });
     }}>
     {nbrNotif > 0 &&

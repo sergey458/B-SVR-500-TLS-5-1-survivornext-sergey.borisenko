@@ -5,7 +5,7 @@ import { fontScale, heightScale, widthScale } from '../../utils/DimensionConvert
 import Header from '../../components/Header/Header';
 import AntIcon from "react-native-vector-icons/AntDesign";
 
-const sendMessage = (id, message, setMessage, allMessages, setAllMessages, index) => {
+const sendMessage = (id, message, setMessage, allMessages, setAllMessages, index, token) => {
 
   async function fetchGetMessage() {
     try {
@@ -14,7 +14,7 @@ const sendMessage = (id, message, setMessage, allMessages, setAllMessages, index
         headers: {
           "Content-Type": "application/json",
           Accept: 'application/json',
-          Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk2MjU1NTY5fQ.06TIKBPagY23f5fExd_mYjoKpPtw4ZkpyhhLhzYLneA"
+          Authorization: token
         }
       });
       if (result.status == 200) {
@@ -36,7 +36,7 @@ const sendMessage = (id, message, setMessage, allMessages, setAllMessages, index
         headers: {
           "Content-Type": "application/json",
           Accept: 'application/json',
-          Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk2MjU1NTY5fQ.06TIKBPagY23f5fExd_mYjoKpPtw4ZkpyhhLhzYLneA"
+          Authorization: token
         },
         body: JSON.stringify({
           text: message,
@@ -54,7 +54,7 @@ const sendMessage = (id, message, setMessage, allMessages, setAllMessages, index
   fetchSaveMessage();
 }
 
-const ChatTextPart = ({ id, message, setMessage, allMessages, setAllMessages, index, setIndex }) => {
+const ChatTextPart = ({ id, message, setMessage, allMessages, setAllMessages, index, setIndex, token }) => {
   return (
     <View style={{flexDirection: 'row', borderTopWidth: 1,borderColor: 'lightgrey', justifyContent: 'space-between', alignItems: 'center', position: 'absolute', bottom: 0, left: 0, right: 0 }}>
       <View style={{ paddingLeft: widthScale(10) }}>
@@ -74,7 +74,7 @@ const ChatTextPart = ({ id, message, setMessage, allMessages, setAllMessages, in
           onSubmitEditing={() => {
             if (message == '')
               return;
-            sendMessage(id, message, setMessage, allMessages, setAllMessages, index);
+            sendMessage(id, message, setMessage, allMessages, setAllMessages, index, token);
             setIndex(index + 1);
           }}
           value={message}
@@ -85,7 +85,7 @@ const ChatTextPart = ({ id, message, setMessage, allMessages, setAllMessages, in
         <TouchableOpacity onPress={() => {
           if (message == '')
             return;
-          sendMessage(id, message, setMessage, allMessages, setAllMessages, index);
+          sendMessage(id, message, setMessage, allMessages, setAllMessages, index, token);
           setIndex(index + 1);
         }}>
           <AntIcon name="caretright" color={"lightblue"} size={widthScale(20)} />
@@ -97,7 +97,7 @@ const ChatTextPart = ({ id, message, setMessage, allMessages, setAllMessages, in
 
 const ChatPage = ({ route, navigation }) => {
 
-  const { id } = route.params;
+  const { id, token } = route.params;
   const [message, setMessage] = useState('');
   const [allMessages, setAllMessages] = useState([]);
   const [index, setIndex] = useState(100);
@@ -112,7 +112,7 @@ const ChatPage = ({ route, navigation }) => {
           headers: {
             "Content-Type": "application/json",
             Accept: 'application/json',
-            Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk2MjU1NTY5fQ.06TIKBPagY23f5fExd_mYjoKpPtw4ZkpyhhLhzYLneA"
+            Authorization: token
           }
         });
         if (result.status == 200) {
@@ -138,7 +138,7 @@ const ChatPage = ({ route, navigation }) => {
           headers: {
             Accept: 'image/png',
             'X-Group-Authorization': API_TOKEN,
-            Authorization: 'Bearer ' + "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk2MjQwOTMxfQ.vxtxJJTR55QDPPmn3RVClyfzN35XQinlUrvGfJXf2ME"
+            Authorization: 'Bearer ' + token
           } // temporaire remplacer le token en brut par la variable token
         }}
           style={{ width: widthScale(70), height: heightScale(70), borderRadius: widthScale(100) }} />
@@ -186,9 +186,9 @@ const ChatPage = ({ route, navigation }) => {
 
   return (
     <View style={{flex: 1}}>
-      <Header routeName="Widgets" pageName='Discussion'/>
+      <Header routeName="Widgets" pageName='Discussion' token={token} id={id} />
       <ChatBox/>
-      <ChatTextPart id={id} message={message} setMessage={setMessage} allMessages={allMessages} setAllMessages={setAllMessages} index={index} setIndex={setIndex} />
+      <ChatTextPart id={id} message={message} setMessage={setMessage} allMessages={allMessages} setAllMessages={setAllMessages} index={index} setIndex={setIndex} token={token} />
     </View>
   )
 }

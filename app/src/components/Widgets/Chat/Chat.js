@@ -6,7 +6,7 @@ import LeftChat from './LeftChat';
 import RightChat from './RightChat';
 import { useNavigation } from '@react-navigation/native';
 
-const Chat = ({ id }) => {
+const Chat = ({ id, token }) => {
   const navigation = useNavigation();
 
     return (
@@ -14,7 +14,8 @@ const Chat = ({ id }) => {
                 <LeftChat />
               <TouchableOpacity onPress={() => {
                 navigation.navigate('ChatPage', {
-                  id: id
+                  id,
+                  token
                 });
               }}>
               <View style={{ height: heightScale(150), paddingRight: widthScale(10), paddingLeft: widthScale(15), paddingTop: widthScale(7)}}>

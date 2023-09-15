@@ -15,21 +15,22 @@ const Widgets = ({ route, navigation }) => {
     <LinearGradient colors={["#5064CC", "#121B56", "#000000"]} style={{ flex: 1 }}>
     <View>
       <ScrollView style={{ paddingTop: heightScale(20) }}>
-        <View style={{ marginHorizontal: widthScale(50), paddingBottom: heightScale(180) }}>
-          <View style={{ paddingTop: heightScale(10) }} />
-          <WeatherReport />
-          <View>
+        <View style={{ marginHorizontal: widthScale(20), paddingBottom: heightScale(180) }}>
+          <View style={{ paddingTop: heightScale(50), flex: 1, flexDirection: 'row', justifyContent: 'space-between' }} />
+            <View>
+              <WeatherReport token={token} id={id} />
+            </View>
+            <View>
+              <Birthday token={token} />
+            </View>
+          <View style={{paddingTop: heightScale(50), paddingLeft: widthScale(40)}}>
             <FaceGame id={id} />
           </View>
-          <View style={{paddingBottom: heightScale(50)}}/>
           <View style={{paddingBottom: heightScale(50)}}>
-            <Chat id={id} />
+            <Chat id={id} token={token} />
           </View>
           <View>
-            <News id={id}/>
-          </View>
-          <View>
-            <Birthday />
+            <News id={id} token={token} />
           </View>
         </View>
       </ScrollView>

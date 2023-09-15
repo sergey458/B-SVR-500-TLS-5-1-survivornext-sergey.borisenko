@@ -5,7 +5,7 @@ import { fontScale, heightScale, widthScale } from '../../utils/DimensionConvert
 import Header from '../../components/Header/Header';
 
 const NewsPage = ({ route, navigation }) => {
-  // const { token } = route.params;
+  const { token, id } = route.params;
   const [allNews, setAllNews] = useState([]);
   const { setNbrNotif } = route.params;
 
@@ -59,7 +59,7 @@ const NewsPage = ({ route, navigation }) => {
 
   return (
     <View>
-      <Header routeName="Widgets" setValue={setNbrNotif} pageName='Informations'/>
+      <Header routeName="Widgets" setValue={setNbrNotif} pageName='Informations' token={token} id={id} />
       <ScrollView style={{ paddingTop: heightScale(15), paddingLeft: widthScale(10), paddingRight: widthScale(10)}}>
         {allNews.map((info, index) => (
           <View key={index}>

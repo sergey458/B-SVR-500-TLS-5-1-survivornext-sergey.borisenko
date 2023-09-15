@@ -53,6 +53,13 @@ const Routes = () => {
             headerShown: false,
           }}
         />
+        <Stack.Screen
+          name="ChatPage"
+          component={ChatPage}
+          options={{
+            headerShown: false,
+          }}
+        />
       </Stack.Navigator>
     </NavigationContainer>
   );

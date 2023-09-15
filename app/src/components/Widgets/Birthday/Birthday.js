@@ -5,7 +5,7 @@ import { API_TOKEN, API_URL } from "../../../../config";
 import moment from "moment/moment";
 import AntIcon from "react-native-vector-icons/AntDesign";
 
-const Birthday = () => {
+const Birthday = ({ token }) => {
 
   const [user, setUser] = useState();
 
@@ -17,7 +17,7 @@ const Birthday = () => {
           headers: {
             "Content-Type": "application/json",
             Accept: 'application/json',
-            Authorization: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk2MjU1NTY5fQ.06TIKBPagY23f5fExd_mYjoKpPtw4ZkpyhhLhzYLneA"
+            Authorization: token
           }
         });
         if (result.status == 200) {
@@ -33,7 +33,7 @@ const Birthday = () => {
   }, []);
 
   return (
-    <View style={{ backgroundColor: '#474ffe', borderColor: '#474ffe', borderWidth: widthScale(1), flexDirection: 'row', borderRadius: widthScale(20), width: widthScale(180), height: heightScale(180) }}>
+    <View style={{ backgroundColor: '#474ffe', borderColor: '#474ffe', borderWidth: widthScale(1), flexDirection: 'row', borderRadius: widthScale(20), width: widthScale(150), height: heightScale(150) }}>
       {user && (
         <View>
           <View style={{ paddingLeft: widthScale(10), paddingTop: heightScale(10) }} >
@@ -43,19 +43,19 @@ const Birthday = () => {
               headers: {
                 Accept: 'image/png',
                 'X-Group-Authorization': API_TOKEN,
-                Authorization: 'Bearer ' + "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NzQsImVtYWlsIjoib2xpdmVyLmxld2lzQG1hc3VyYW8uanAiLCJuYW1lIjoiT2xpdmVyIiwic3VybmFtZSI6Ikxld2lzIiwiZXhwIjoxNjk2MjQwOTMxfQ.vxtxJJTR55QDPPmn3RVClyfzN35XQinlUrvGfJXf2ME"
+                Authorization: 'Bearer ' + token
               } // temporaire remplacer le token en brut par la variable token
             }}
             style={{ width: widthScale(50), height: heightScale(50), borderRadius: widthScale(90) }} />
           </View>
-          <Text style={{ paddingLeft: widthScale(10), paddingTop: widthScale(10), width: "100%", color: "white", fontWeight: "bold", fontSize: fontScale(15) }}>
+          <Text style={{ paddingLeft: widthScale(10), paddingTop: widthScale(10), width: "100%", color: "white", fontWeight: "bold", fontSize: fontScale(13) }}>
             {user.name}'s birthday
           </Text>
-          <Text style={{ paddingLeft: widthScale(10), color: "white", opacity:.50 }} >
+          <Text style={{ paddingLeft: widthScale(10), color: "white", opacity:.50, fontSize: fontScale(12) }} >
             {user.birth_date}, 2023
           </Text>
-          <View style={{ alignSelf: "flex-end", paddingBottom: widthScale(5) }} >
-            <AntIcon name="gift" color={"#b3acff"} size={widthScale(50)} />
+          <View style={{ alignSelf: "flex-end" }} >
+            <AntIcon name="gift" color={"#b3acff"} size={widthScale(30)} />
           </View>
         </View>
       )}

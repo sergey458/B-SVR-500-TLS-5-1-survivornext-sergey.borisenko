@@ -93,7 +93,7 @@ const CurrentWeather = ({ data }) => {
   )
 }
 
-const WeatherReport = () => {
+const WeatherReport = ({ token, id }) => {
   const [data, setData] = useState(null);
   const navigation = useNavigation();
 
@@ -120,8 +120,8 @@ const WeatherReport = () => {
   };
 
   return (
-    <TouchableOpacity onPress={() => navigation.navigate('WeatherReport')}>
-      <View style={{backgroundColor: "lightblue", borderRadius: widthScale(10), borderColor: "black", paddingTop: heightScale(10), paddingBottom: heightScale(10), paddingRight: widthScale(8), paddingLeft: widthScale(8), width: widthScale(190)}}>
+    <TouchableOpacity onPress={() => navigation.navigate('WeatherReport', { token, id })}>
+      <View style={{backgroundColor: "lightblue", borderRadius: widthScale(10), borderColor: "black", paddingTop: heightScale(10), paddingBottom: heightScale(10), paddingRight: widthScale(8), paddingLeft: widthScale(8), width: widthScale(150) }}>
         <CurrentWeather data={data} />
       </View>
     </TouchableOpacity>

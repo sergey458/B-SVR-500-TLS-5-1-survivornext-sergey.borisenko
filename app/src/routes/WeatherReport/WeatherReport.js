@@ -94,8 +94,9 @@ const CurrentWeather = ({ data }) => {
   )
 }
 
-const WeatherReport = () => {
+const WeatherReport = ({ route, navigation }) => {
   const [data, setData] = useState(null);
+  const { token, id } = route.params;
 
   useEffect(() => {
     const getCoordinates = async () => {
@@ -121,7 +122,7 @@ const WeatherReport = () => {
 
   return (
     <View>
-      <Header routeName="Widgets" pageName='Meteo'/>
+      <Header routeName="Widgets" pageName='Meteo' token={token} id={id} />
       <View style={{backgroundColor: "lightblue", borderColor: "black", paddingTop: heightScale(100), paddingBottom: "100%", paddingRight: widthScale(8), paddingLeft: widthScale(8)}}>
         <CurrentWeather data={data} />
         <View style={{paddingBottom: heightScale(50)}}/>

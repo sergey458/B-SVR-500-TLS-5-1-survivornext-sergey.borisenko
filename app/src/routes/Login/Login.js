@@ -8,8 +8,8 @@ import { TouchableOpacity } from "react-native";
 import { API_URL } from '../../../config';
 
 const Login = ({ navigation }) => {
-    const [loginIn, setLoginIn] = useState("");
-    const [passwordIn, setPasswordIn] = useState("");
+    const [loginIn, setLoginIn] = useState("oliver.lewis@masurao.jp");
+    const [passwordIn, setPasswordIn] = useState("password");
   
     async function Login() {
       console.log(loginIn, passwordIn);
