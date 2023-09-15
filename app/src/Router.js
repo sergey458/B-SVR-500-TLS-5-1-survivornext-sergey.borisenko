@@ -3,6 +3,7 @@ import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import Widgets from "./routes/Widgets/Widgets";
 import NewsPage from './routes/Widgets/NewsPage';
+import ChatPage from './routes/Widgets/ChatPage';
 import Trombinoscope from './routes/Trombinoscope/Trombinoscope';
 import WeatherReport from "./routes/WeatherReport/WeatherReport";
 import Login from "./routes/Login/Login";

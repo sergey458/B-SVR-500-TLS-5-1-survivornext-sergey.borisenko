@@ -50,11 +50,11 @@ const LeftChat = () => {
     { id: 1, name: 'Lilly' },
     { id: 42, name: 'Adil' },
     { id: 53, name: 'Kéziah' },
-  ]; // A mettre les vrais
+  ];
 
   return (
-    <View>
-      <ScrollView nestedScrollEnabled={true} style={{ height: heightScale(250) }}>
+    <View style={{borderRightWidth: widthScale(1), borderColor: 'lightgrey'}}>
+      <ScrollView nestedScrollEnabled={true} style={{ height: heightScale(150), paddingRight: widthScale(10) }}>
         {peopleData.map(person => (
           <PeopleDisplay key={person.id} id={person.id} name={person.name} />
         ))}
