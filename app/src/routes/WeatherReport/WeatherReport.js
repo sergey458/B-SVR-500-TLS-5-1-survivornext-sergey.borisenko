@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { isSameDay, format } from "date-fns";
 import { fr } from "date-fns/locale"
 import { fontScale, heightScale, widthScale } from '../../utils/DimensionConverter/DimensionConverter';
+import Header from '../../components/Header/Header';
 
 const COLOR = "#54565B"
 const API_URL = (lat, lon) => `https://api.openweathermap.org/data/2.5/forecast?lat=${lat}&lon=${lon}&appid=377459704e1f43967a4f80a3996b91b7&lang=fr&units=metric`;
@@ -119,9 +120,13 @@ const WeatherReport = () => {
   };
 
   return (
-    <View style={{backgroundColor: "lightblue", borderRadius: widthScale(10), borderColor: "black", paddingTop: heightScale(10), paddingBottom: "100%", paddingRight: widthScale(8), paddingLeft: widthScale(8)}}>
-      <CurrentWeather data={data} />
-      <Forecasts data={data} />
+    <View>
+      <Header routeName="Widgets" pageName='Meteo'/>
+      <View style={{backgroundColor: "lightblue", borderColor: "black", paddingTop: heightScale(100), paddingBottom: "100%", paddingRight: widthScale(8), paddingLeft: widthScale(8)}}>
+        <CurrentWeather data={data} />
+        <View style={{paddingBottom: heightScale(50)}}/>
+        <Forecasts data={data} />
+      </View>
     </View>
   );
 }
@@ -131,19 +136,20 @@ const styles = StyleSheet.create({
     alignItems: "center",
   },
   cityCurrentWeather: {
-    fontSize: fontScale(27),
+    fontSize: fontScale(30),
     fontWeight: "500",
     color: COLOR
   },
   todayCurrentWeather: {
-    fontSize: fontScale(16),
+    fontSize: fontScale(17),
     fontWeight: "300",
     color: COLOR
   },
   imageCurrentWeather: {
-    width: widthScale(80),
-    height: heightScale(50),
+    width: widthScale(90),
+    height: heightScale(60),
     marginTop: heightScale(15),
+    marginBottom: heightScale(15),
   },
   tempCurrentWeather: {
     fontSize: fontScale(38),

@@ -4,6 +4,7 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import Widgets from "./routes/Widgets/Widgets";
 import NewsPage from './routes/Widgets/NewsPage';
 import Trombinoscope from './routes/Trombinoscope/Trombinoscope';
+import WeatherReport from "./routes/WeatherReport/WeatherReport";
 // import Trombinoscope from "./routes/Trombinoscope/Trombinoscope";
 // import Login from "./routes/Login/Login";
 // import Profile from './routes/Profile/Profile';
@@ -32,6 +33,13 @@ const Routes = () => {
         <Stack.Screen
           name="Widgets"
           component={Widgets}
+          options={{
+            headerShown: false,
+          }}
+        />
+        <Stack.Screen
+          name="WeatherReport"
+          component={WeatherReport}
           options={{
             headerShown: false,
           }}

@@ -89,7 +89,6 @@ const CurrentWeather = ({ data }) => {
       />
 
       <Text style={styles.tempCurrentWeather} >{Math.round(currentWeather?.main.temp)}°C</Text>
-      <Text style={styles.descriptionCurrentWeather} >{currentWeather?.weather[0].description}</Text>
     </View>
   )
 }
@@ -122,9 +121,8 @@ const WeatherReport = () => {
 
   return (
     <TouchableOpacity onPress={() => navigation.navigate('WeatherReport')}>
-      <View style={{backgroundColor: "lightblue", borderRadius: widthScale(10), borderColor: "black", paddingTop: heightScale(10), paddingBottom: heightScale(10), paddingRight: widthScale(8), paddingLeft: widthScale(8)}}>
+      <View style={{backgroundColor: "lightblue", borderRadius: widthScale(10), borderColor: "black", paddingTop: heightScale(10), paddingBottom: heightScale(10), paddingRight: widthScale(8), paddingLeft: widthScale(8), width: widthScale(190)}}>
         <CurrentWeather data={data} />
-        <Forecasts data={data} />
       </View>
     </TouchableOpacity>
   );

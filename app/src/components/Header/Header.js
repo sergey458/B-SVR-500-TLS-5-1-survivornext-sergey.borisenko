@@ -4,17 +4,23 @@ import { useState, useEffect } from 'react';
 import { useNavigation } from '@react-navigation/native';
 import AntIcon from "react-native-vector-icons/AntDesign";
 
-const Header = ({routeName, setValue}) => {
+const Header = ({routeName, setValue, pageName}) => {
   const navigation = useNavigation();
 
   return (
-    <View style={{paddingTop: heightScale(60), paddingBottom: heightScale(10), paddingLeft: widthScale(10)}}>
+    <View style={{paddingTop: heightScale(60), paddingBottom: heightScale(10), paddingLeft: widthScale(10), flexDirection: 'row', alignItems: 'center'}}>
       <TouchableOpacity onPress={() => {
-        setValue(0);
+        if (setValue)
+          setValue(0);
         navigation.navigate('Widgets');
       }}>
         <AntIcon name="left" color={"black"} size={widthScale(20)} />
       </TouchableOpacity>
+      <View style={{paddingLeft: widthScale(125)}}>
+        <Text style={{fontSize: fontScale(20)}}>
+        {pageName}
+        </Text>
+      </View>
     </View>
   )
 }
