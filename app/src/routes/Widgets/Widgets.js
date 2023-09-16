@@ -16,14 +16,15 @@ const Widgets = ({ route, navigation }) => {
     <View>
       <ScrollView style={{ paddingTop: heightScale(20) }}>
         <View style={{ marginHorizontal: widthScale(20), paddingBottom: heightScale(180) }}>
-          <View style={{ paddingTop: heightScale(50), flex: 1, flexDirection: 'row', justifyContent: 'space-between' }} />
+          <View style={{ paddingTop: heightScale(50), flex: 1, flexDirection: 'row', justifyContent: 'space-between' }} >
             <View>
               <WeatherReport token={token} id={id} />
             </View>
             <View>
               <Birthday token={token} />
             </View>
-          <View style={{paddingTop: heightScale(50), paddingLeft: widthScale(40)}}>
+          </View>
+          <View style={{paddingTop: heightScale(50), paddingLeft: widthScale(40), paddingBottom: widthScale(60)}}>
             <FaceGame id={id} />
           </View>
           <View style={{paddingBottom: heightScale(50)}}>
