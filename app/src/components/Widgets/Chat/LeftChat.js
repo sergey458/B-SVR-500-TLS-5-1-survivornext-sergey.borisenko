@@ -47,9 +47,11 @@ const PeopleDisplay = ({ id, name }) => {
 
 const LeftChat = () => {
   const peopleData = [
-    { id: 1, name: 'Lilly' },
-    { id: 42, name: 'Adil' },
-    { id: 53, name: 'Kéziah' },
+    { id: 71, name: 'Sophia Mitchell' },
+    { id: 3, name: 'Jane Smith' },
+    { id: 26, name: 'Jacob Bell' },
+    { id: 39, name: 'Émily Cooper' },
+    { id: 47, name: 'Olivia Collins' },
   ];
 
   return (

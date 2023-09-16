@@ -18,7 +18,7 @@ const Chat = ({ id, token }) => {
                   token
                 });
               }}>
-              <View style={{ height: heightScale(150), paddingRight: widthScale(10), paddingLeft: widthScale(15), paddingTop: widthScale(7)}}>
+              <View style={{ height: heightScale(150), paddingRight: widthScale(10), paddingLeft: widthScale(30), paddingTop: widthScale(7)}}>
               <Image source={{
                 uri: `https://png.pngtree.com/png-vector/20190927/ourlarge/pngtree-email-icon-png-image_1757854.jpg`
               }}

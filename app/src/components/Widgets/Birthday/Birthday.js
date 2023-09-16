@@ -33,7 +33,7 @@ const Birthday = ({ token }) => {
   }, []);
 
   return (
-    <View style={{ backgroundColor: '#474ffe', borderColor: '#474ffe', borderWidth: widthScale(1), flexDirection: 'row', borderRadius: widthScale(20), width: widthScale(150), height: heightScale(150) }}>
+    <View style={{ backgroundColor: '#474ffe', borderColor: '#474ffe', borderWidth: widthScale(1), flexDirection: 'row', borderRadius: widthScale(20), width: widthScale(160), height: heightScale(150) }}>
       {user && (
         <View>
           <View style={{ paddingLeft: widthScale(10), paddingTop: heightScale(10) }} >
